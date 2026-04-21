@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Sites - WP Hosting Panel{% endblock %}
+{% block header %}Sites{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <a href="/sites/create" class="inline-flex items-center px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition">
+        <i class="fas fa-plus mr-2"></i>Create New Site
+    </a>
+</div>
+
+<!-- Sites Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for site in sites %}
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        <div class="p-4 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-gray-800">{{ site.domain }}</h3>
+                <span class="px-2 py-1 text-xs rounded-full {% if site.status == 'active' %}bg-green-100 text-green-800{% else %}bg-gray-100 text-gray-800{% endif %}">
+                    {{ site.status }}
+                </span>
+            </div>
+            <p class="text-sm text-gray-600 mt-1">{{ site.site_title }}</p>
+        </div>
+        
+        <div class="p-4 space-y-2">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-gray-500">SSL</span>
+                <span class="flex items-center">
+                    {% if site.ssl_enabled %}
+                    <i class="fas fa-lock text-green-500 mr-1"></i>
+                    <span class="text-green-600">Enabled</span>
+                    {% else %}
+                    <i class="fas fa-lock-open text-gray-400 mr-1"></i>
+                    <span class="text-gray-400">Disabled</span>
+                    {% endif %}
+                </span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-gray-500">PHP</span>
+                <span class="text-gray-800">{{ site.php_version }}</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-gray-500">Auto Backup</span>
+                <span class="text-gray-800">{{ site.backup_frequency }}</span>
+            </div>
+        </div>
+        
+        <div class="p-4 bg-gray-50 border-t border-gray-200">
+            <div class="flex items-center space-x-2">
+                <a href="/sites/{{ site.id }}/files" class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                    <i class="fas fa-folder mr-1"></i>Files
+                </a>
+                <a href="/sites/{{ site.id }}/ssl" class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                    <i class="fas fa-shield-alt mr-1"></i>SSL
+                </a>
+                <a href="/sites/{{ site.id }}/backups" class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                    <i class="fas fa-save mr-1"></i>Backups
+                </a>
+                <a href="/sites/{{ site.id }}/delete" class="px-3 py-2 bg-red-100 hover:bg-red-200 text-red-600 rounded text-sm">
+                    <i class="fas fa-trash"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-span-full text-center py-12">
+        <i class="fas fa-globe text-gray-300 text-6xl mb-4"></i>
+        <p class="text-gray-500 text-lg">No sites yet</p>
+        <a href="/sites/create" class="inline-block mt-4 text-primary-500 hover:text-primary-600">Create your first site</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

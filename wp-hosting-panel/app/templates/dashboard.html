@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - WP Hosting Panel{% endblock %}
+{% block header %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-500 text-sm">Total Sites</p>
+                <p class="text-3xl font-bold text-gray-800">{{ stats.total_sites }}</p>
+            </div>
+            <div class="bg-primary-100 p-4 rounded-lg">
+                <i class="fas fa-globe text-primary-500 text-2xl"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-500 text-sm">Active Sites</p>
+                <p class="text-3xl font-bold text-green-600">{{ stats.active_sites }}</p>
+            </div>
+            <div class="bg-green-100 p-4 rounded-lg">
+                <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-500 text-sm">SSL Enabled</p>
+                <p class="text-3xl font-bold text-blue-600">{{ stats.ssl_enabled }}</p>
+            </div>
+            <div class="bg-blue-100 p-4 rounded-lg">
+                <i class="fas fa-lock text-blue-500 text-2xl"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-500 text-sm">Databases</p>
+                <p class="text-3xl font-bold text-purple-600">{{ stats.total_databases }}</p>
+            </div>
+            <div class="bg-purple-100 p-4 rounded-lg">
+                <i class="fas fa-database text-purple-500 text-2xl"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Server Usage -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+        <p class="text-gray-500 text-sm mb-2">CPU Usage</p>
+        <div class="flex items-center">
+            <div class="flex-1 bg-gray-200 rounded-full h-4">
+                <div class="bg-primary-500 h-4 rounded-full" style="width: {{ stats.server_usage.cpu }}%"></div>
+            </div>
+            <span class="ml-2 text-gray-800">{{ stats.server_usage.cpu }}%</span>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <p class="text-gray-500 text-sm mb-2">Memory Usage</p>
+        <div class="flex items-center">
+            <div class="flex-1 bg-gray-200 rounded-full h-4">
+                <div class="bg-green-500 h-4 rounded-full" style="width: {{ stats.server_usage.memory }}%"></div>
+            </div>
+            <span class="ml-2 text-gray-800">{{ stats.server_usage.memory }}%</span>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <p class="text-gray-500 text-sm mb-2">Disk Usage</p>
+        <div class="flex items-center">
+            <div class="flex-1 bg-gray-200 rounded-full h-4">
+                <div class="bg-yellow-500 h-4 rounded-full" style="width: {{ stats.server_usage.disk }}%"></div>
+            </div>
+            <span class="ml-2 text-gray-800">{{ stats.server_usage.disk }}%</span>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions & Recent Activity -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Quick Actions -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+        <div class="grid grid-cols-2 gap-4">
+            <a href="/sites/create" class="flex flex-col items-center p-4 bg-primary-50 rounded-lg hover:bg-primary-100 transition">
+                <i class="fas fa-plus text-primary-500 text-2xl mb-2"></i>
+                <span class="text-primary-700">Create Site</span>
+            </a>
+            <a href="/databases/create" class="flex flex-col items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition">
+                <i class="fas fa-database text-purple-500 text-2xl mb-2"></i>
+                <span class="text-purple-700">Create Database</span>
+            </a>
+            <a href="/cron/create" class="flex flex-col items-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition">
+                <i class="fas fa-clock text-green-500 text-2xl mb-2"></i>
+                <span class="text-green-700">Add Cron Job</span>
+            </a>
+            <a href="/sites" class="flex flex-col items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition">
+                <i class="fas fa-list text-blue-500 text-2xl mb-2"></i>
+                <span class="text-blue-700">Manage Sites</span>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Activity</h3>
+        <div class="space-y-4">
+            {% for activity in stats.recent_activity %}
+            <div class="flex items-center text-sm">
+                <div class="bg-gray-100 p-2 rounded mr-3">
+                    <i class="fas fa-{% if activity.type == 'site_created' %}globe{% else %}save{% endif %} text-gray-500"></i>
+                </div>
+                <div class="flex-1">
+                    <p class="text-gray-800">{{ activity.description }}</p>
+                    <p class="text-gray-500 text-xs">{{ activity.timestamp }}</p>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-gray-500 text-sm">No recent activity</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

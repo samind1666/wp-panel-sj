@@ -1,0 +1,2 @@
+$fileContent = Get-Content -Path "D:\web panel sj python\wp-hosting-panel\demo-white.html" -Raw
+$fileContent | ssh -o ConnectTimeout=15 -o StrictHostKeyChecking=no root@23.95.222.219 "cat > /var/www/wpsj-panel/wp-hosting-panel/demo-white.html"

@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WP Panel Pro - Premium Hosting Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { font-family: 'Outfit', sans-serif; }
+        
+        :root {
+            --primary: #8b5cf6;
+            --accent: #06b6d4;
+            --bg-dark: #030712;
+            --card-bg: rgba(17, 24, 39, 0.6);
+        }
+        
+        body {
+            background: #030712;
+            background-image: 
+                radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+        }
+        
+        .premium-card {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.8) 0%, rgba(17, 24, 39, 0.4) 100%);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.05),
+                0 20px 50px -12px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        
+        .premium-btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 0 20px rgba(139, 92, 246, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .premium-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 0 30px rgba(139, 92, 246, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .premium-glow {
+            position: relative;
+        }
+        
+        .premium-glow::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4, #8b5cf6);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .premium-glow:hover::before {
+            opacity: 1;
+        }
+        
+        .sidebar {
+            background: rgba(3, 7, 18, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-item {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%) scaleY(0);
+            width: 3px;
+            height: 20px;
+            background: linear-gradient(180deg, #8b5cf6, #06b6d4);
+            border-radius: 0 4px 4px 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-item.active::after,
+        .nav-item:hover::after {
+            transform: translateY(-50%) scaleY(1);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.15) 0%, transparent 100%);
+        }
+        
+        .stat-pill {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .typing-effect {
+            animation: typing 3s steps(30) infinite;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        @keyframes typing {
+            0%, 100% { width: 0; }
+            50%, 90% { width: 100%; }
+        }
+        
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        
+        .float-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(139, 92, 246, 0.5);
+            border-radius: 50%;
+            animation: float-particle 15s infinite;
+        }
+        
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .page-fade {
+            animation: page-fade 0.5s ease forwards;
+        }
+        
+        @keyframes page-fade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .glass-input {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-input:focus {
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+        
+        .scroll-thin::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .scroll-thin::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .scroll-thin::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .icon-box {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.25) 0%, rgba(6, 182, 212, 0.15) 100%);
+            box-shadow: 
+                0 4px 15px rgba(139, 92, 246, 0.3),
+                0 0 30px rgba(139, 92, 246, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen overflow-hidden">
+    
+    <!-- Animated Background Particles -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="float-particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="float-particle" style="left: 20%; animation-delay: 2s;"></div>
+            <div class="float-particle" style="left: 30%; animation-delay: 4s;"></div>
+            <div class="float-particle" style="left: 40%; animation-delay: 1s;"></div>
+            <div class="float-particle" style="left: 50%; animation-delay: 3s;"></div>
+            <div class="float-particle" style="left: 60%; animation-delay: 5s;"></div>
+            <div class="float-particle" style="left: 70%; animation-delay: 2.5s;"></div>
+            <div class="float-particle" style="left: 80%; animation-delay: 4.5s;"></div>
+            <div class="float-particle" style="left: 90%; animation-delay: 1.5s;"></div>
+        </div>
+    </div>
+    
+    <div class="flex h-screen relative z-10">
+        
+        <!-- Premium Sidebar -->
+        <aside class="sidebar w-64 flex flex-col fixed h-full">
+            <!-- Logo -->
+            <div class="p-6 border-b border-white/5">
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <i class="fas fa-cube text-violet-400 text-2xl drop-shadow-lg"></i>
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-[#030712]"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">WP Panel</h1>
+                        <p class="text-xs text-gray-500">Pro Edition</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto scroll-thin">
+                <p class="text-xs text-gray-600 uppercase tracking-wider px-4 mb-3">Main</p>
+                
+                <a href="#" onclick="showPage('dashboard')" id="nav-dashboard" class="nav-item active flex items-center px-3 py-2.5 rounded-lg text-white">
+                    <i class="fas fa-th-large text-violet-400 mr-3"></i>
+                    <span class="text-sm">Dashboard</span>
+                </a>
+                
+                <a href="#" onclick="showPage('sites')" id="nav-sites" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-gray-400 hover:text-white">
+                    <i class="fas fa-globe text-pink-400 mr-3"></i>
+                    <span class="text-sm">Sites</span>
+                    <span class="ml-auto text-xs bg-violet-500/20 text-violet-400 px-1.5 py-0.5 rounded">5</span>
+                </a>
+                
+                <a href="#" onclick="showPage('databases')" id="nav-databases" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-gray-400 hover:text-white">
+                    <i class="fas fa-database text-cyan-400 mr-3"></i>
+                    <span class="text-sm">Databases</span>
+                </a>
+                
+                <a href="#" onclick="showPage('files')" id="nav-files" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-gray-400 hover:text-white">
+                    <i class="fas fa-folder text-amber-400 mr-3"></i>
+                    <span class="text-sm">Files</span>
+                </a>
+                
+                <a href="#" onclick="showPage('ssl')" id="nav-ssl" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-gray-400 hover:text-white">
+                    <i class="fas fa-shield text-emerald-400 mr-3"></i>
+                    <span class="text-sm">SSL</span>
+                </a>
+                
+                <p class="text-xs text-gray-600 uppercase tracking-wider px-3 mb-2 mt-4">Automation</p>
+                
+                <a href="#" onclick="showPage('backups')" id="nav-backups" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-gray-400 hover:text-white">
+                    <i class="fas fa-cloud-arrow-up text-blue-400 mr-3"></i>
+                    <span class="text-sm">Backups</span>
+                </a>
+                
+                <a href="#" onclick="showPage('cron')" id="nav-cron" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-gray-400 hover:text-white">
+                    <i class="fas fa-clock text-orange-400 mr-3"></i>
+                    <span class="text-sm">Cron</span>
+                </a>
+                
+                <p class="text-xs text-gray-600 uppercase tracking-wider px-4 mb-3 mt-6">Actions</p>
+                
+                <a href="#" onclick="showPage('create-site')" id="nav-create" class="nav-item flex items-center px-4 py-3.5 rounded-xl text-gray-400 hover:text-white">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center mr-3">
+                        <i class="fas fa-plus text-white text-lg drop-shadow-lg"></i>
+                    </div>
+                    <span class="font-medium text-sm">Create Site</span>
+                </a>
+            </nav>
+            
+            <!-- User Panel -->
+            <div class="p-4 border-t border-white/5">
+                <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 mb-3">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center font-bold">A</div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium">Admin</p>
+                            <p class="text-xs text-gray-500">admin@wp.com</p>
+                        </div>
+                    </div>
+                    <button class="text-gray-500 hover:text-red-400 transition"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-600">
+                    <span>Server: wp-pro-01</span>
+                    <span class="flex items-center"><span class="status-dot mr-2"></span>Online</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 flex flex-col overflow-hidden">
+            
+            <!-- Header -->
+            <header class="h-14 flex items-center justify-between px-6 border-b border-white/5 bg-[#030712]/80 backdrop-blur-xl">
+                <div class="flex items-center space-x-4">
+                    <button class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                        <i class="fas fa-bars text-gray-400"></i>
+                    </button>
+                    <div class="relative">
+                        <input type="text" placeholder="Search anything..." class="w-72 glass-input rounded-xl px-4 py-2.5 pl-10 text-sm">
+                        <i class="fas fa-search absolute left-3.5 top-3 text-gray-500"></i>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <button class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition relative">
+                        <i class="fas fa-bell text-gray-400"></i>
+                        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-pink-500"></span>
+                    </button>
+                    <button class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                        <i class="fas fa-question-circle text-gray-400"></i>
+                    </button>
+                    <div class="h-8 w-px bg-white/10"></div>
+                    <button class="px-4 py-2 text-sm text-violet-400 hover:text-violet-300">API Docs</button>
+                    <button class="px-4 py-2 text-sm text-gray-400 hover:text-white">Status</button>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <div class="flex-1 overflow-auto p-5 scroll-thin" id="content-area">
+                
+                <!-- Dashboard -->
+                <div id="page-dashboard" class="page-fade">
+                    
+                    <!-- Welcome Hero -->
+                    <div class="premium-card rounded-2xl p-5 mb-6 relative overflow-hidden premium-glow">
+                        <div class="relative z-10 flex items-center justify-between">
+                            <div>
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <span class="status-dot"></span>
+                                    <span class="text-emerald-400 text-xs">Operational</span>
+                                </div>
+                                <h1 class="text-xl font-bold">Welcome back, Admin 👋</h1>
+                            </div>
+                            <button onclick="showPage('create-site')" class="premium-btn px-4 py-2 rounded-lg text-sm">
+                                <i class="fas fa-plus mr-2"></i>New Site
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Row -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                        <div class="premium-card rounded-xl p-4 hover-lift">
+                            <div class="flex items-center justify-between mb-2">
+                                <i class="fas fa-globe text-violet-400 drop-shadow-lg"></i>
+                            </div>
+                            <p class="text-2xl font-bold">5</p>
+                            <p class="text-gray-500 text-xs">Sites</p>
+                        </div>
+                        
+                        <div class="premium-card rounded-xl p-4 hover-lift">
+                            <div class="flex items-center justify-between mb-2">
+                                <i class="fas fa-check-circle text-emerald-400 drop-shadow-lg"></i>
+                            </div>
+                            <p class="text-2xl font-bold">4</p>
+                            <p class="text-gray-500 text-xs">Active</p>
+                        </div>
+                        
+                        <div class="premium-card rounded-xl p-4 hover-lift">
+                            <div class="flex items-center justify-between mb-2">
+                                <i class="fas fa-shield text-cyan-400 drop-shadow-lg"></i>
+                            </div>
+                            <p class="text-2xl font-bold">3</p>
+                            <p class="text-gray-500 text-xs">SSL</p>
+                        </div>
+                        
+                        <div class="premium-card rounded-xl p-4 hover-lift">
+                            <div class="flex items-center justify-between mb-2">
+                                <i class="fas fa-database text-pink-400 drop-shadow-lg"></i>
+                            </div>
+                            <p class="text-2xl font-bold">5</p>
+                            <p class="text-gray-500 text-xs">DBs</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Server Stats -->
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <div class="premium-card rounded-xl p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-gray-400 text-xs">CPU</p>
+                                <i class="fas fa-microchip text-violet-400 text-sm"></i>
+                            </div>
+                            <p class="text-lg font-bold">34%</p>
+                            <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full" style="width: 34%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="premium-card rounded-xl p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-gray-400 text-xs">RAM</p>
+                                <i class="fas fa-memory text-emerald-400 text-sm"></i>
+                            </div>
+                            <p class="text-lg font-bold">62%</p>
+                            <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full" style="width: 62%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="premium-card rounded-xl p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-gray-400 text-xs">Disk</p>
+                                <i class="fas fa-hdd text-amber-400 text-sm"></i>
+                            </div>
+                            <p class="text-lg font-bold">45%</p>
+                            <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions & Sites -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="premium-card rounded-xl p-4">
+                            <h3 class="text-sm font-semibold mb-3">Quick Actions</h3>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button onclick="showPage('create-site')" class="group p-2 flex flex-col items-center justify-center rounded-lg hover:bg-white/5 transition">
+                                    <i class="fas fa-plus text-violet-400 text-lg drop-shadow-lg"></i>
+                                    <p class="text-xs mt-1">Site</p>
+                                </button>
+                                <button class="group p-2 flex flex-col items-center justify-center rounded-lg hover:bg-white/5 transition">
+                                    <i class="fas fa-database text-cyan-400 text-lg drop-shadow-lg"></i>
+                                    <p class="text-xs mt-1">DB</p>
+                                </button>
+                                <button class="group p-2 flex flex-col items-center justify-center rounded-lg hover:bg-white/5 transition">
+                                    <i class="fas fa-cloud-arrow-up text-amber-400 text-lg drop-shadow-lg"></i>
+                                    <p class="text-xs mt-1">Backup</p>
+                                </button>
+                                <button class="group p-2 flex flex-col items-center justify-center rounded-lg hover:bg-white/5 transition">
+                                    <i class="fas fa-shield text-emerald-400 text-lg drop-shadow-lg"></i>
+                                    <p class="text-xs mt-1">SSL</p>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="premium-card rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-lg font-semibold">Recent Sites</h3>
+                                <button onclick="showPage('sites')" class="text-sm text-violet-400 hover:text-violet-300">View All →</button>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition">
+                                    <i class="fas fa-globe text-violet-400 text-2xl mr-4 drop-shadow-lg"></i>
+                                    <div class="flex-1">
+                                        <p class="font-medium">example.com</p>
+                                        <p class="text-xs text-gray-500">WordPress • PHP 8.2</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-lock text-emerald-400 text-sm"></i>
+                                        <span class="px-2 py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-full">Active</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition">
+                                    <i class="fas fa-globe text-pink-400 text-2xl mr-4 drop-shadow-lg"></i>
+                                    <div class="flex-1">
+                                        <p class="font-medium">blog.com</p>
+                                        <p class="text-xs text-gray-500">WordPress • PHP 8.1</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-lock text-emerald-400 text-sm"></i>
+                                        <span class="px-2 py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-full">Active</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition">
+                                    <i class="fas fa-shopping-cart text-cyan-400 text-2xl mr-4 drop-shadow-lg"></i>
+                                    <div class="flex-1">
+                                        <p class="font-medium">store.com</p>
+                                        <p class="text-xs text-gray-500">WooCommerce • PHP 8.2</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-lock text-emerald-400 text-sm"></i>
+                                        <span class="px-2 py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-full">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sites Page -->
+                <div id="page-sites" class="hidden">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="text-3xl font-bold">My Sites</h2>
+                            <p class="text-gray-500 mt-1">Manage your WordPress installations</p>
+                        </div>
+                        <button onclick="showPage('create-site')" class="premium-btn px-5 py-3 rounded-xl font-medium text-white">
+                            <i class="fas fa-plus mr-2"></i>Create Site
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="premium-card rounded-2xl overflow-hidden hover-lift">
+                            <div class="h-1.5 bg-gradient-to-r from-violet-600 via-pink-500 to-cyan-500"></div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <i class="fas fa-globe text-violet-400 text-3xl drop-shadow-lg"></i>
+                                    <span class="status-dot"></span>
+                                </div>
+                                <h3 class="text-xl font-bold">example.com</h3>
+                                <p class="text-gray-500 text-sm mb-4">My WordPress Blog</p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between"><span class="text-gray-500">PHP</span><span>8.2</span></div>
+                                    <div class="flex justify-between"><span class="text-gray-500">SSL</span><span class="text-emerald-400">Active</span></div>
+                                    <div class="flex justify-between"><span class="text-gray-500">Backup</span><span>Daily</span></div>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6 grid grid-cols-4 gap-2">
+                                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-center"><i class="fas fa-folder text-gray-400"></i></button>
+                                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-center"><i class="fas fa-terminal text-gray-400"></i></button>
+                                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-center"><i class="fas fa-shield text-gray-400"></i></button>
+                                <button class="p-3 bg-red-500/10 rounded-xl hover:bg-red-500/20 transition text-center text-red-400"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="premium-card rounded-2xl overflow-hidden hover-lift">
+                            <div class="h-1.5 bg-gradient-to-r from-pink-500 to-rose-500"></div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <i class="fas fa-globe text-pink-400 text-3xl drop-shadow-lg"></i>
+                                    <span class="status-dot"></span>
+                                </div>
+                                <h3 class="text-xl font-bold">blog.com</h3>
+                                <p class="text-gray-500 text-sm mb-4">Tech Blog</p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between"><span class="text-gray-500">PHP</span><span>8.1</span></div>
+                                    <div class="flex justify-between"><span class="text-gray-500">SSL</span><span class="text-emerald-400">Active</span></div>
+                                    <div class="flex justify-between"><span class="text-gray-500">Backup</span><span>Daily</span></div>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6 grid grid-cols-4 gap-2">
+                                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-center"><i class="fas fa-folder text-gray-400"></i></button>
+                                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-center"><i class="fas fa-terminal text-gray-400"></i></button>
+                                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-center"><i class="fas fa-shield text-gray-400"></i></button>
+                                <button class="p-3 bg-red-500/10 rounded-xl hover:bg-red-500/20 transition text-center text-red-400"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="premium-card rounded-2xl overflow-hidden hover-lift">
+                            <div class="h-1.5 bg-gradient-to-r from-cyan-500 to-emerald-500"></div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <i class="fas fa-shopping-cart text-cyan-400 text-3xl drop-shadow-lg"></i>
+                                    <span class="status-dot"></span>
+                                </div>
+                                <h3 class="text-xl font-bold">store.com</h3>
+                                <p class="text-gray-500 text-sm mb-4">Online Store</p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between"><span class="text-gray-500">PHP</span><span>8.2</span></div>
+                                    <div class="flex justify-between"><span class="text-gray-500">SSL</span><span class="text-emerald-400">Active</span></div>
+                                    <div class="flex justify-between"><span class="text-gray-500">Backup</span><span>Daily</span></div>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6 grid grid-cols-4 gap-2">
+                                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-center"><i class="fas fa-folder text-gray-400"></i></button>
+                                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-center"><i class="fas fa-terminal text-gray-400"></i></button>
+                                <button class="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-center"><i class="fas fa-shield text-gray-400"></i></button>
+                                <button class="p-3 bg-red-500/10 rounded-xl hover:bg-red-500/20 transition text-center text-red-400"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Create Site -->
+                <div id="page-create-site" class="hidden">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="premium-card rounded-2xl p-8 premium-glow">
+                            <div class="text-center mb-8">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-wordpress text-white text-2xl"></i>
+                                </div>
+                                <h2 class="text-2xl font-bold">Create New Site</h2>
+                                <p class="text-gray-500 mt-2">Deploy WordPress in under 2 minutes</p>
+                            </div>
+                            <form class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Domain</label>
+                                    <input type="text" placeholder="example.com" class="w-full glass-input rounded-xl px-4 py-3">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Site Title</label>
+                                    <input type="text" placeholder="My Awesome Site" class="w-full glass-input rounded-xl px-4 py-3">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Admin Username</label>
+                                        <input type="text" placeholder="admin" class="w-full glass-input rounded-xl px-4 py-3">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Password</label>
+                                        <input type="password" placeholder="••••••••" class="w-full glass-input rounded-xl px-4 py-3">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Email</label>
+                                    <input type="email" placeholder="admin@example.com" class="w-full glass-input rounded-xl px-4 py-3">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">PHP Version</label>
+                                    <select class="w-full glass-input rounded-xl px-4 py-3">
+                                        <option>PHP 8.2 (Recommended)</option>
+                                        <option>PHP 8.1</option>
+                                        <option>PHP 8.0</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" checked class="w-5 h-5 rounded bg-white/10 border-white/20 text-violet-500">
+                                    <label class="text-sm">Enable auto backups</label>
+                                </div>
+                                <div class="flex space-x-4 pt-4">
+                                    <button type="button" onclick="showPage('sites')" class="flex-1 py-4 premium-btn rounded-xl font-medium text-white">
+                                        <i class="fas fa-rocket mr-2"></i>Deploy Site
+                                    </button>
+                                    <button type="button" onclick="showPage('dashboard')" class="px-6 py-4 bg-white/5 rounded-xl font-medium hover:bg-white/10 transition">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Databases -->
+                <div id="page-databases" class="hidden">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="text-3xl font-bold">Databases</h2>
+                            <p class="text-gray-500 mt-1">MySQL database management</p>
+                        </div>
+                        <button class="premium-btn px-5 py-3 rounded-xl font-medium text-white">
+                            <i class="fas fa-plus mr-2"></i>New Database
+                        </button>
+                    </div>
+                    <div class="premium-card rounded-2xl overflow-hidden">
+                        <table class="w-full">
+                            <thead><tr class="border-b border-white/5">
+                                <th class="px-6 py-4 text-left text-sm text-gray-500">Database</th>
+                                <th class="px-6 py-4 text-left text-sm text-gray-500">User</th>
+                                <th class="px-6 py-4 text-left text-sm text-gray-500">Host</th>
+                                <th class="px-6 py-4 text-left text-sm text-gray-500">Created</th>
+                                <th class="px-6 py-4 text-right text-sm text-gray-500">Actions</th>
+                            </tr></thead>
+                            <tbody class="divide-y divide-white/5">
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="px-6 py-4"><i class="fas fa-database text-cyan-400 mr-3"></i><span class="font-medium">wp_example</span></td>
+                                    <td class="px-6 py-4 text-gray-400">wp_example</td>
+                                    <td class="px-6 py-4 text-gray-400">localhost</td>
+                                    <td class="px-6 py-4 text-gray-400">2026-04-15</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="p-2 text-gray-400 hover:text-violet-400"><i class="fas fa-eye"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-yellow-400"><i class="fas fa-sync"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-red-400"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="px-6 py-4"><i class="fas fa-database text-pink-400 mr-3"></i><span class="font-medium">wp_blog</span></td>
+                                    <td class="px-6 py-4 text-gray-400">wp_blog</td>
+                                    <td class="px-6 py-4 text-gray-400">localhost</td>
+                                    <td class="px-6 py-4 text-gray-400">2026-04-14</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="p-2 text-gray-400 hover:text-violet-400"><i class="fas fa-eye"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-yellow-400"><i class="fas fa-sync"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-red-400"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="px-6 py-4"><i class="fas fa-database text-emerald-400 mr-3"></i><span class="font-medium">wp_store</span></td>
+                                    <td class="px-6 py-4 text-gray-400">wp_store</td>
+                                    <td class="px-6 py-4 text-gray-400">localhost</td>
+                                    <td class="px-6 py-4 text-gray-400">2026-04-13</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="p-2 text-gray-400 hover:text-violet-400"><i class="fas fa-eye"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-yellow-400"><i class="fas fa-sync"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-red-400"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- File Manager -->
+                <div id="page-files" class="hidden">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="text-3xl font-bold">File Manager</h2>
+                            <p class="text-gray-500 mt-1">example.com <span class="text-gray-600">/var/www/example.com</span></p>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button class="px-4 py-2 bg-white/5 rounded-xl hover:bg-white/10 transition"><i class="fas fa-folder-plus mr-2"></i>Folder</button>
+                            <button class="px-4 py-2 bg-white/5 rounded-xl hover:bg-white/10 transition"><i class="fas fa-upload mr-2"></i>Upload</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm mb-6 p-4 bg-white/5 rounded-xl">
+                        <i class="fas fa-folder text-amber-400"></i>
+                        <button class="text-gray-400 hover:text-white">root</button>
+                        <i class="fas fa-chevron-right text-gray-600"></i>
+                        <button class="text-gray-400 hover:text-white">wp-content</button>
+                        <i class="fas fa-chevron-right text-gray-600"></i>
+                        <span class="text-violet-400">themes</span>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                        <div class="group premium-card rounded-xl p-4 hover:bg-white/10 transition cursor-pointer hover-lift">
+                            <i class="fas fa-folder text-amber-400 text-3xl mb-3 drop-shadow-lg"></i>
+                            <p class="font-medium text-sm truncate">themes</p>
+                            <p class="text-xs text-gray-500">Folder</p>
+                        </div>
+                        <div class="group premium-card rounded-xl p-4 hover:bg-white/10 transition cursor-pointer hover-lift">
+                            <i class="fas fa-folder text-amber-400 text-3xl mb-3 drop-shadow-lg"></i>
+                            <p class="font-medium text-sm truncate">plugins</p>
+                            <p class="text-xs text-gray-500">Folder</p>
+                        </div>
+                        <div class="group premium-card rounded-xl p-4 hover:bg-white/10 transition cursor-pointer hover-lift">
+                            <i class="fas fa-folder text-amber-400 text-3xl mb-3 drop-shadow-lg"></i>
+                            <p class="font-medium text-sm truncate">uploads</p>
+                            <p class="text-xs text-gray-500">Folder</p>
+                        </div>
+                        <div class="group premium-card rounded-xl p-4 hover:bg-white/10 transition cursor-pointer hover-lift">
+                            <i class="fas fa-file-code text-cyan-400 text-3xl mb-3 drop-shadow-lg"></i>
+                            <p class="font-medium text-sm truncate">index.php</p>
+                            <p class="text-xs text-gray-500">8KB</p>
+                        </div>
+                        <div class="group premium-card rounded-xl p-4 hover:bg-white/10 transition cursor-pointer hover-lift">
+                            <i class="fas fa-file-code text-cyan-400 text-3xl mb-3 drop-shadow-lg"></i>
+                            <p class="font-medium text-sm truncate">wp-config.php</p>
+                            <p class="text-xs text-gray-500">5KB</p>
+                        </div>
+                        <div class="group premium-card rounded-xl p-4 hover:bg-white/10 transition cursor-pointer hover-lift">
+                            <i class="fas fa-file-code text-pink-400 text-3xl mb-3 drop-shadow-lg"></i>
+                            <p class="font-medium text-sm truncate">functions.php</p>
+                            <p class="text-xs text-gray-500">32KB</p>
+                        </div>
+                        <div class="group premium-card rounded-xl p-4 hover:bg-white/10 transition cursor-pointer hover-lift">
+                            <i class="fas fa-file-code text-violet-400 text-3xl mb-3 drop-shadow-lg"></i>
+                            <p class="font-medium text-sm truncate">style.css</p>
+                            <p class="text-xs text-gray-500">45KB</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SSL -->
+                <div id="page-ssl" class="hidden">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="text-3xl font-bold">SSL Certificates</h2>
+                            <p class="text-gray-500 mt-1">Let's Encrypt management</p>
+                        </div>
+                        <button class="premium-btn px-5 py-3 rounded-xl font-medium text-white">
+                            <i class="fas fa-shield mr-2"></i>Issue SSL
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="premium-card rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center mr-3">
+                                    <i class="fas fa-lock text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold">example.com</p>
+                                    <p class="text-xs text-emerald-400">Active</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between"><span class="text-gray-500">Valid</span><span>2026-04-15</span></div>
+                                <div class="flex justify-between"><span class="text-gray-500">Expires</span><span class="text-emerald-400">89 days</span></div>
+                            </div>
+                            <div class="flex space-x-2 mt-4 pt-4 border-t border-white/10">
+                                <button class="flex-1 py-2 bg-white/5 rounded-lg hover:bg-white/10 text-xs">Renew</button>
+                                <button class="flex-1 py-2 bg-white/5 rounded-lg hover:bg-white/10 text-xs">Download</button>
+                            </div>
+                        </div>
+                        <div class="premium-card rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center mr-3">
+                                    <i class="fas fa-lock text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold">blog.com</p>
+                                    <p class="text-xs text-emerald-400">Active</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between"><span class="text-gray-500">Valid</span><span>2026-04-14</span></div>
+                                <div class="flex justify-between"><span class="text-gray-500">Expires</span><span class="text-emerald-400">88 days</span></div>
+                            </div>
+                            <div class="flex space-x-2 mt-4 pt-4 border-t border-white/10">
+                                <button class="flex-1 py-2 bg-white/5 rounded-lg hover:bg-white/10 text-xs">Renew</button>
+                                <button class="flex-1 py-2 bg-white/5 rounded-lg hover:bg-white/10 text-xs">Download</button>
+                            </div>
+                        </div>
+                        <div class="premium-card rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mr-3">
+                                    <i class="fas fa-lock text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold">store.com</p>
+                                    <p class="text-xs text-amber-400">Expiring Soon</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between"><span class="text-gray-500">Valid</span><span>2026-04-13</span></div>
+                                <div class="flex justify-between"><span class="text-gray-500">Expires</span><span class="text-amber-400">26 days</span></div>
+                            </div>
+                            <div class="flex space-x-2 mt-4 pt-4 border-t border-white/10">
+                                <button class="flex-1 py-2 premium-btn rounded-lg text-xs">Renew Now</button>
+                                <button class="flex-1 py-2 bg-white/5 rounded-lg hover:bg-white/10 text-xs">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Backups -->
+                <div id="page-backups" class="hidden">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="text-3xl font-bold">Backups</h2>
+                            <p class="text-gray-500 mt-1">Automatic backup management</p>
+                        </div>
+                        <button class="premium-btn px-5 py-3 rounded-xl font-medium text-white">
+                            <i class="fas fa-cloud-arrow-up mr-2"></i>Create Backup
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="premium-card rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center mr-3">
+                                    <i class="fas fa-globe text-white"></i>
+                                </div>
+                                <div><p class="font-bold">example.com</p><p class="text-xs text-gray-500">3 backups</p></div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between p-2 bg-white/5 rounded-lg text-sm"><span class="text-gray-400">backup_20260417.tar.gz</span><span>45MB</span></div>
+                                <div class="flex justify-between p-2 bg-white/5 rounded-lg text-sm"><span class="text-gray-400">backup_20260416.tar.gz</span>42MB</div>
+                            </div>
+                            <button class="w-full mt-4 py-3 premium-btn rounded-xl text-sm">Download All</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cron -->
+                <div id="page-cron" class="hidden">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="text-3xl font-bold">Cron Jobs</h2>
+                            <p class="text-gray-500 mt-1">Scheduled automation tasks</p>
+                        </div>
+                        <button class="premium-btn px-5 py-3 rounded-xl font-medium text-white">
+                            <i class="fas fa-plus mr-2"></i>Add Job
+                        </button>
+                    </div>
+                    <div class="premium-card rounded-xl overflow-hidden">
+                        <table class="w-full">
+                            <thead><tr class="border-b border-white/5">
+                                <th class="px-6 py-4 text-left text-sm text-gray-500">Name</th>
+                                <th class="px-6 py-4 text-left text-sm text-gray-500">Command</th>
+                                <th class="px-6 py-4 text-left text-sm text-gray-500">Schedule</th>
+                                <th class="px-6 py-4 text-left text-sm text-gray-500">Status</th>
+                                <th class="px-6 py-4 text-right text-sm text-gray-500">Actions</th>
+                            </tr></thead>
+                            <tbody class="divide-y divide-white/5">
+                                <tr class="hover:bg-white/5">
+                                    <td class="px-6 py-4 font-medium">Daily Backup</td>
+                                    <td class="px-6 py-4 font-mono text-xs">/backup.sh</td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 bg-white/5 rounded-lg text-xs">0 2 * * *</span></td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-full">Active</span></td>
+                                    <td class="px-6 py-4 text-right space-x-2">
+                                        <button class="p-2 text-emerald-400 hover:text-emerald-300"><i class="fas fa-play"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-white"><i class="fas fa-edit"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-red-400"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-white/5">
+                                    <td class="px-6 py-4 font-medium">Health Check</td>
+                                    <td class="px-6 py-4 font-mono text-xs">/health.sh</td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 bg-white/5 rounded-lg text-xs">*/5 * * * *</span></td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-full">Active</span></td>
+                                    <td class="px-6 py-4 text-right space-x-2">
+                                        <button class="p-2 text-emerald-400 hover:text-emerald-300"><i class="fas fa-play"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-white"><i class="fas fa-edit"></i></button>
+                                        <button class="p-2 text-gray-400 hover:text-red-400"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showPage(page) {
+            const pages = ['dashboard', 'sites', 'databases', 'files', 'ssl', 'backups', 'cron', 'create-site'];
+            pages.forEach(p => document.getElementById('page-' + p).classList.add('hidden'));
+            
+            const navs = ['dashboard', 'sites', 'databases', 'files', 'ssl', 'backups', 'cron', 'create'];
+            navs.forEach(n => {
+                const el = document.getElementById('nav-' + n);
+                if (el) {
+                    el.classList.remove('active');
+                    el.classList.add('text-gray-400', 'hover:text-white');
+                }
+            });
+            
+            document.getElementById('page-' + page).classList.remove('hidden');
+            document.getElementById('page-' + page).classList.add('page-fade');
+            
+            const navId = page === 'create-site' ? 'create' : page;
+            const activeNav = document.getElementById('nav-' + navId);
+            if (activeNav) {
+                activeNav.classList.add('active');
+                activeNav.classList.remove('text-gray-400', 'hover:text-white');
+            }
+        }
+    </script>
+</body>
+</html>

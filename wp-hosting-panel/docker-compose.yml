@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  panel:
+    build: .
+    container_name: wp-panel
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./wp_panel.db
+      - SECRET_KEY=devkey123
+      - DEBUG=true
+    volumes:
+      - .:/app
+    command: uvicorn fixed_main:app --host 0.0.0.0 --port 8000 --reload

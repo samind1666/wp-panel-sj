@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WP Hosting Panel - Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gray-900 text-white flex flex-col fixed h-full">
+            <div class="p-4 border-b border-gray-800">
+                <h1 class="text-xl font-bold">
+                    <i class="fas fa-server mr-2 text-cyan-400"></i>WP Panel
+                </h1>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="#" onclick="showPage('dashboard')" id="nav-dashboard" class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-800 bg-gray-800 text-white">
+                    <i class="fas fa-th-large w-6"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" onclick="showPage('sites')" id="nav-sites" class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-800 text-gray-300">
+                    <i class="fas fa-globe w-6"></i>
+                    <span>Sites</span>
+                </a>
+                <a href="#" onclick="showPage('databases')" id="nav-databases" class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-800 text-gray-300">
+                    <i class="fas fa-database w-6"></i>
+                    <span>Databases</span>
+                </a>
+                <a href="#" onclick="showPage('cron')" id="nav-cron" class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-800 text-gray-300">
+                    <i class="fas fa-clock w-6"></i>
+                    <span>Cron Jobs</span>
+                </a>
+                <a href="#" onclick="showPage('backups')" id="nav-backups" class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-800 text-gray-300">
+                    <i class="fas fa-save w-6"></i>
+                    <span>Backups</span>
+                </a>
+                <a href="#" onclick="showPage('create-site')" id="nav-create" class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-800 text-gray-300">
+                    <i class="fas fa-plus w-6"></i>
+                    <span>Create Site</span>
+                </a>
+            </nav>
+            
+            <div class="p-4 border-t border-gray-800">
+                <a href="#" class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-800 text-gray-300">
+                    <i class="fas fa-cog w-6"></i>
+                    <span>Settings</span>
+                </a>
+                <div class="flex items-center px-4 py-3 text-red-400 mt-2">
+                    <i class="fas fa-sign-out-alt w-6"></i>
+                    <span>Logout</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col ml-64 overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white shadow px-6 py-4 flex items-center justify-between">
+                <h2 class="text-xl font-semibold text-gray-800" id="page-title">Dashboard</h2>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-gray-600">admin</span>
+                        <div class="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center text-white font-bold">A</div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <div class="flex-1 overflow-auto p-6" id="content-area">
+                
+                <!-- Dashboard Page -->
+                <div id="page-dashboard">
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Total Sites</p>
+                                    <p class="text-3xl font-bold text-gray-800">5</p>
+                                </div>
+                                <div class="bg-cyan-100 p-4 rounded-lg">
+                                    <i class="fas fa-globe text-cyan-500 text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Active Sites</p>
+                                    <p class="text-3xl font-bold text-green-600">4</p>
+                                </div>
+                                <div class="bg-green-100 p-4 rounded-lg">
+                                    <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">SSL Enabled</p>
+                                    <p class="text-3xl font-bold text-blue-600">3</p>
+                                </div>
+                                <div class="bg-blue-100 p-4 rounded-lg">
+                                    <i class="fas fa-lock text-blue-500 text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Databases</p>
+                                    <p class="text-3xl font-bold text-purple-600">5</p>
+                                </div>
+                                <div class="bg-purple-100 p-4 rounded-lg">
+                                    <i class="fas fa-database text-purple-500 text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Server Usage -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <p class="text-gray-500 text-sm mb-2">CPU Usage</p>
+                            <div class="flex items-center">
+                                <div class="flex-1 bg-gray-200 rounded-full h-4">
+                                    <div class="bg-cyan-500 h-4 rounded-full" style="width: 35%"></div>
+                                </div>
+                                <span class="ml-2 text-gray-800 font-semibold">35%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <p class="text-gray-500 text-sm mb-2">Memory Usage</p>
+                            <div class="flex items-center">
+                                <div class="flex-1 bg-gray-200 rounded-full h-4">
+                                    <div class="bg-green-500 h-4 rounded-full" style="width: 62%"></div>
+                                </div>
+                                <span class="ml-2 text-gray-800 font-semibold">62%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <p class="text-gray-500 text-sm mb-2">Disk Usage</p>
+                            <div class="flex items-center">
+                                <div class="flex-1 bg-gray-200 rounded-full h-4">
+                                    <div class="bg-yellow-500 h-4 rounded-full" style="width: 45%"></div>
+                                </div>
+                                <span class="ml-2 text-gray-800 font-semibold">45%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions & Sites -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Quick Actions -->
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="showPage('create-site')" class="flex flex-col items-center p-4 bg-cyan-50 rounded-lg hover:bg-cyan-100 transition">
+                                    <i class="fas fa-plus text-cyan-500 text-2xl mb-2"></i>
+                                    <span class="text-cyan-700">Create Site</span>
+                                </button>
+                                <button class="flex flex-col items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition">
+                                    <i class="fas fa-database text-purple-500 text-2xl mb-2"></i>
+                                    <span class="text-purple-700">Create Database</span>
+                                </button>
+                                <button class="flex flex-col items-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition">
+                                    <i class="fas fa-clock text-green-500 text-2xl mb-2"></i>
+                                    <span class="text-green-700">Add Cron Job</span>
+                                </button>
+                                <button class="flex flex-col items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition">
+                                    <i class="fas fa-list text-blue-500 text-2xl mb-2"></i>
+                                    <span class="text-blue-700">Manage Sites</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Sites -->
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Sites</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">example.com</p>
+                                        <p class="text-sm text-gray-500">WordPress Site</p>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">blog.com</p>
+                                        <p class="text-sm text-gray-500">WordPress Site</p>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">store.com</p>
+                                        <p class="text-sm text-gray-500">WooCommerce</p>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">SSL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sites Page -->
+                <div id="page-sites" class="hidden">
+                    <div class="mb-6 flex justify-between items-center">
+                        <div class="flex space-x-2">
+                            <button onclick="showPage('create-site')" class="inline-flex items-center px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg transition">
+                                <i class="fas fa-plus mr-2"></i>Create New Site
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <input type="text" placeholder="Search sites..." class="pl-10 pr-4 py-2 border rounded-lg">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Site Card 1 -->
+                        <div class="bg-white rounded-lg shadow overflow-hidden">
+                            <div class="p-4 border-b border-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-semibold text-gray-800">example.com</h3>
+                                    <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">My WordPress Blog</p>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500">SSL</span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-lock text-green-500 mr-1"></i>
+                                        <span class="text-green-600">Enabled</span>
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500">PHP</span>
+                                    <span class="text-gray-800">8.2</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500">Auto Backup</span>
+                                    <span class="text-gray-800">Daily</span>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-gray-50 border-t border-gray-200">
+                                <div class="flex items-center space-x-2">
+                                    <button class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                                        <i class="fas fa-folder mr-1"></i>Files
+                                    </button>
+                                    <button class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                                        <i class="fas fa-shield-alt mr-1"></i>SSL
+                                    </button>
+                                    <button class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                                        <i class="fas fa-save mr-1"></i>Backups
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Site Card 2 -->
+                        <div class="bg-white rounded-lg shadow overflow-hidden">
+                            <div class="p-4 border-b border-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-semibold text-gray-800">blog.com</h3>
+                                    <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">Tech Blog</p>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500">SSL</span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-lock text-green-500 mr-1"></i>
+                                        <span class="text-green-600">Enabled</span>
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500">PHP</span>
+                                    <span class="text-gray-800">8.1</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500">Auto Backup</span>
+                                    <span class="text-gray-800">Daily</span>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-gray-50 border-t border-gray-200">
+                                <div class="flex items-center space-x-2">
+                                    <button class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                                        <i class="fas fa-folder mr-1"></i>Files
+                                    </button>
+                                    <button class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                                        <i class="fas fa-shield-alt mr-1"></i>SSL
+                                    </button>
+                                    <button class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                                        <i class="fas fa-save mr-1"></i>Backups
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Site Card 3 -->
+                        <div class="bg-white rounded-lg shadow overflow-hidden">
+                            <div class="p-4 border-b border-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-semibold text-gray-800">store.com</h3>
+                                    <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">Online Store</p>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500">SSL</span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-lock text-green-500 mr-1"></i>
+                                        <span class="text-green-600">Enabled</span>
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500">PHP</span>
+                                    <span class="text-gray-800">8.2</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500">Auto Backup</span>
+                                    <span class="text-gray-800">Daily</span>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-gray-50 border-t border-gray-200">
+                                <div class="flex items-center space-x-2">
+                                    <button class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                                        <i class="fas fa-folder mr-1"></i>Files
+                                    </button>
+                                    <button class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                                        <i class="fas fa-shield-alt mr-1"></i>SSL
+                                    </button>
+                                    <button class="flex-1 text-center px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-sm">
+                                        <i class="fas fa-save mr-1"></i>Backups
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Site Page -->
+                <div id="page-create-site" class="hidden">
+                    <div class="max-w-2xl">
+                        <div class="bg-white rounded-lg shadow p-8">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-6">Create New WordPress Site</h3>
+                            
+                            <form class="space-y-5">
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Domain Name *</label>
+                                    <input type="text" placeholder="example.com" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                    <p class="text-gray-500 text-xs mt-1">Enter your domain without http://</p>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Site Title *</label>
+                                    <input type="text" placeholder="My WordPress Site" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-gray-700 text-sm font-bold mb-2">Admin Username *</label>
+                                        <input type="text" placeholder="admin" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 text-sm font-bold mb-2">Admin Password *</label>
+                                        <input type="password" placeholder="Min 8 characters" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Admin Email *</label>
+                                    <input type="email" placeholder="admin@example.com" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">PHP Version</label>
+                                    <select class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                        <option>PHP 8.2</option>
+                                        <option>PHP 8.1</option>
+                                        <option>PHP 8.0</option>
+                                        <option>PHP 7.4</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked class="w-4 h-4 text-cyan-500 rounded focus:ring-cyan-500">
+                                    <label class="ml-2 text-gray-700">Enable automatic daily backups</label>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 pt-4">
+                                    <button type="button" onclick="showPage('sites')" class="flex-1 bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 rounded-lg transition">
+                                        <i class="fas fa-plus mr-2"></i>Create Site
+                                    </button>
+                                    <button type="button" onclick="showPage('sites')" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Databases Page -->
+                <div id="page-databases" class="hidden">
+                    <div class="mb-6">
+                        <button class="inline-flex items-center px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg transition">
+                            <i class="fas fa-plus mr-2"></i>Create New Database
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <table class="min-w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Database Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Username</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Host</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Created</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">wp_example</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">wp_example</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">localhost</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">2026-04-15</td>
+                                    <td class="px-6 py-4 text-right text-sm space-x-2">
+                                        <button class="text-cyan-500 hover:text-cyan-600"><i class="fas fa-eye"></i></button>
+                                        <button class="text-yellow-500 hover:text-yellow-600"><i class="fas fa-redo"></i></button>
+                                        <button class="text-red-500 hover:text-red-600"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">wp_blog</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">wp_blog</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">localhost</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">2026-04-14</td>
+                                    <td class="px-6 py-4 text-right text-sm space-x-2">
+                                        <button class="text-cyan-500 hover:text-cyan-600"><i class="fas fa-eye"></i></button>
+                                        <button class="text-yellow-500 hover:text-yellow-600"><i class="fas fa-redo"></i></button>
+                                        <button class="text-red-500 hover:text-red-600"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">wp_store</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">wp_store</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">localhost</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">2026-04-13</td>
+                                    <td class="px-6 py-4 text-right text-sm space-x-2">
+                                        <button class="text-cyan-500 hover:text-cyan-600"><i class="fas fa-eye"></i></button>
+                                        <button class="text-yellow-500 hover:text-yellow-600"><i class="fas fa-redo"></i></button>
+                                        <button class="text-red-500 hover:text-red-600"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Cron Jobs Page -->
+                <div id="page-cron" class="hidden">
+                    <div class="mb-6">
+                        <button class="inline-flex items-center px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg transition">
+                            <i class="fas fa-plus mr-2"></i>Add Cron Job
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <table class="min-w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Command</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Schedule</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Daily Backup</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500 font-mono">/backup.sh</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">0 2 * * *</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right text-sm space-x-2">
+                                        <button class="text-green-500 hover:text-green-600"><i class="fas fa-play"></i></button>
+                                        <button class="text-gray-500 hover:text-gray-600"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-500 hover:text-red-600"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Health Check</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500 font-mono">/health.sh</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">*/5 * * * *</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right text-sm space-x-2">
+                                        <button class="text-green-500 hover:text-green-600"><i class="fas fa-play"></i></button>
+                                        <button class="text-gray-500 hover:text-gray-600"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-500 hover:text-red-600"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">SSL Renew</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500 font-mono">certbot renew</td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">0 12 * * *</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right text-sm space-x-2">
+                                        <button class="text-green-500 hover:text-green-600"><i class="fas fa-play"></i></button>
+                                        <button class="text-gray-500 hover:text-gray-600"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-500 hover:text-red-600"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Cron Help -->
+                    <div class="mt-6 bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Cron Schedule Format</h3>
+                        <div class="grid grid-cols-5 gap-4 text-sm">
+                            <div><p class="text-gray-500">Minute</p><p class="font-mono">0-59</p></div>
+                            <div><p class="text-gray-500">Hour</p><p class="font-mono">0-23</p></div>
+                            <div><p class="text-gray-500">Day</p><p class="font-mono">1-31</p></div>
+                            <div><p class="text-gray-500">Month</p><p class="font-mono">1-12</p></div>
+                            <div><p class="text-gray-500">Weekday</p><p class="font-mono">0-6</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backups Page -->
+                <div id="page-backups" class="hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Backup Card -->
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-semibold text-gray-800">example.com</h3>
+                                <i class="fas fa-globe text-cyan-500"></i>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                    <span class="text-sm text-gray-600">backup_full_20260417.tar.gz</span>
+                                    <span class="text-xs text-gray-500">45MB</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                    <span class="text-sm text-gray-600">backup_full_20260416.tar.gz</span>
+                                    <span class="text-xs text-gray-500">42MB</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                    <span class="text-sm text-gray-600">backup_full_20260415.tar.gz</span>
+                                    <span class="text-xs text-gray-500">40MB</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-cyan-500 hover:bg-cyan-600 text-white py-2 rounded-lg">
+                                <i class="fas fa-download mr-2"></i>Download
+                            </button>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-semibold text-gray-800">blog.com</h3>
+                                <i class="fas fa-globe text-green-500"></i>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                    <span class="text-sm text-gray-600">backup_full_20260417.tar.gz</span>
+                                    <span class="text-xs text-gray-500">28MB</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                    <span class="text-sm text-gray-600">backup_full_20260416.tar.gz</span>
+                                    <span class="text-xs text-gray-500">27MB</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-cyan-500 hover:bg-cyan-600 text-white py-2 rounded-lg">
+                                <i class="fas fa-download mr-2"></i>Download
+                            </button>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-semibold text-gray-800">store.com</h3>
+                                <i class="fas fa-globe text-purple-500"></i>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                    <span class="text-sm text-gray-600">backup_full_20260417.tar.gz</span>
+                                    <span class="text-xs text-gray-500">65MB</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                    <span class="text-sm text-gray-600">backup_full_20260416.tar.gz</span>
+                                    <span class="text-xs text-gray-500">63MB</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-cyan-500 hover:bg-cyan-600 text-white py-2 rounded-lg">
+                                <i class="fas fa-download mr-2"></i>Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = ['dashboard', 'sites', 'databases', 'cron', 'backups', 'create-site'];
+            pages.forEach(p => {
+                document.getElementById('page-' + p).classList.add('hidden');
+            });
+            
+            // Remove active class from nav
+            const navs = ['dashboard', 'sites', 'databases', 'cron', 'backups', 'create'];
+            navs.forEach(n => {
+                const el = document.getElementById('nav-' + n);
+                if (el) {
+                    el.classList.remove('bg-gray-800', 'text-white');
+                    el.classList.add('text-gray-300');
+                }
+            });
+            
+            // Show selected page
+            document.getElementById('page-' + pageName).classList.remove('hidden');
+            
+            // Add active class to nav
+            const navId = pageName === 'create-site' ? 'create' : pageName;
+            const activeNav = document.getElementById('nav-' + navId);
+            if (activeNav) {
+                activeNav.classList.add('bg-gray-800', 'text-white');
+                activeNav.classList.remove('text-gray-300');
+            }
+            
+            // Update title
+            const titles = {
+                'dashboard': 'Dashboard',
+                'sites': 'Sites',
+                'databases': 'Databases',
+                'cron': 'Cron Jobs',
+                'backups': 'Backups',
+                'create-site': 'Create New Site'
+            };
+            document.getElementById('page-title').textContent = titles[pageName] || 'Dashboard';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Create Site - WP Hosting Panel{% endblock %}
+{% block header %}Create New Site{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+    <form action="/api/sites/" method="POST" class="bg-white rounded-lg shadow p-6 space-y-6">
+        <!-- Domain -->
+        <div>
+            <label class="block text-gray-700 text-sm font-bold mb-2">Domain Name *</label>
+            <input type="text" name="domain" required placeholder="example.com" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+            <p class="text-gray-500 text-xs mt-1">Enter your domain without http://</p>
+        </div>
+        
+        <!-- Site Title -->
+        <div>
+            <label class="block text-gray-700 text-sm font-bold mb-2">Site Title *</label>
+            <input type="text" name="site_title" required placeholder="My WordPress Site" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+        </div>
+        
+        <!-- Admin Username -->
+        <div>
+            <label class="block text-gray-700 text-sm font-bold mb-2">Admin Username *</label>
+            <input type="text" name="admin_username" required placeholder="admin" minlength="3" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+        </div>
+        
+        <!-- Admin Password -->
+        <div>
+            <label class="block text-gray-700 text-sm font-bold mb-2">Admin Password *</label>
+            <input type="password" name="admin_password" required placeholder="Min 8 characters" minlength="8" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+        </div>
+        
+        <!-- Admin Email -->
+        <div>
+            <label class="block text-gray-700 text-sm font-bold mb-2">Admin Email *</label>
+            <input type="email" name="admin_email" required placeholder="admin@example.com" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+        </div>
+        
+        <!-- PHP Version -->
+        <div>
+            <label class="block text-gray-700 text-sm font-bold mb-2">PHP Version</label>
+            <select name="php_version" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <option value="8.2" selected>PHP 8.2</option>
+                <option value="8.1">PHP 8.1</option>
+                <option value="8.0">PHP 8.0</option>
+                <option value="7.4">PHP 7.4</option>
+            </select>
+        </div>
+        
+        <!-- Auto Backup -->
+        <div class="flex items-center">
+            <input type="checkbox" name="is_autobackup" id="is_autobackup" checked class="w-4 h-4 text-primary-500 rounded focus:ring-primary-500">
+            <label for="is_autobackup" class="ml-2 text-gray-700">Enable automatic daily backups</label>
+        </div>
+        
+        <!-- Submit -->
+        <div class="flex items-center space-x-4">
+            <button type="submit" class="flex-1 bg-primary-500 hover:bg-primary-600 text-white font-bold py-3 rounded-lg transition">
+                <i class="fas fa-plus mr-2"></i>Create Site
+            </button>
+            <a href="/sites" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

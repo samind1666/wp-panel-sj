@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WP Panel - White Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind CDN is for development only - for production, install as PostCSS plugin
+        // https://tailwindcss.com/docs/installation
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        
+        :root {
+            --primary: #0073ea;
+            --primary-hover: #005bb5;
+            --bg-layout: #f7f9fb;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #5e6c84;
+            --border: #e3e8f0;
+            --border-light: #e3e8f0;
+            --bg-table-header: #f7f9fb;
+            --bg-input: #f7f9fb;
+            --text-muted: #5e6c84;
+            --text-subtle: #97a0af;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --bg-layout: #0a0f1a;
+            --bg-card: #111827;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #1e293b;
+            --border-light: #1e293b;
+            --bg-table-header: #1e293b;
+            --bg-input: #1e293b;
+            --text-muted: #94a3b8;
+            --text-subtle: #64748b;
+        }
+        
+        body {
+            background: var(--bg-layout);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar {
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+        }
+        
+        .sidebar .border-b, .sidebar .border-t {
+            border-color: var(--border) !important;
+        }
+        
+        .sidebar .text-gray-900 {
+            color: var(--text-primary) !important;
+        }
+        
+        .sidebar a {
+            color: var(--text-secondary);
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin: 2px 8px;
+            transition: all 0.2s;
+        }
+        
+        .sidebar a:hover {
+            background: var(--bg-layout);
+            color: var(--primary);
+        }
+        
+        .sidebar a.active {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .sidebar .text-subtle {
+            color: var(--text-subtle) !important;
+        }
+        
+        .sidebar .bg-blue-100 {
+            background: var(--bg-layout) !important;
+            color: var(--primary) !important;
+        }
+        
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .card .text-gray-900, .card .text-gray-700 {
+            color: var(--text-primary) !important;
+        }
+        
+        .card p:not([class]) {
+            color: var(--text-secondary) !important;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-layout);
+            color: var(--text-secondary);
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        
+        .btn-secondary:hover {
+            color: var(--primary);
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .stat-card .text-gray-900 {
+            color: var(--text-primary) !important;
+        }
+        
+        .stat-card .text-subtle {
+            color: var(--text-subtle) !important;
+        }
+        
+        .input {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 10px 14px;
+            border-radius: 6px;
+            width: 100%;
+            transition: all 0.2s;
+        }
+        
+        .input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--bg-card);
+        }
+        
+        .input::placeholder {
+            color: var(--text-subtle);
+        }
+        
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background: rgba(18, 183, 106, 0.15);
+            color: #10b981;
+        }
+        
+        [data-theme="dark"] .badge-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+        
+        .badge-primary {
+            background: rgba(0, 115, 234, 0.1);
+            color: var(--primary);
+        }
+        
+        [data-theme="dark"] .badge-primary {
+            background: rgba(59, 130, 246, 0.15);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+        
+        .table-header {
+            background: var(--bg-table-header) !important;
+        }
+        
+        .table-header th {
+            color: var(--text-secondary) !important;
+        }
+        
+        .table-row {
+            border-color: var(--border) !important;
+        }
+        
+        .table-row td {
+            color: var(--text-primary);
+        }
+        
+        .table-row .text-gray-600, .table-row .text-gray-500 {
+            color: var(--text-secondary) !important;
+        }
+        
+        .header-area {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        
+        .header-area .text-gray-600, .header-area .text-gray-900 {
+            color: var(--text-primary) !important;
+        }
+        
+        .header-area .text-subtle {
+            color: var(--text-subtle) !important;
+        }
+        
+        .header-area .text-gray-500 {
+            color: var(--text-secondary) !important;
+        }
+        
+        .header-btn {
+            color: var(--text-secondary);
+            background: var(--bg-layout);
+        }
+        
+        .page-fade {
+            animation: fade 0.3s ease;
+        }
+        
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .text-blue-500 {
+            color: var(--primary) !important;
+        }
+        
+        .hover\:border-blue-300:hover {
+            border-color: var(--primary);
+        }
+        
+        /* Dark theme fixes for all hardcoded colors */
+        [data-theme="dark"] .text-gray-600,
+        [data-theme="dark"] .text-gray-500,
+        [data-theme="dark"] .text-gray-400,
+        [data-theme="dark"] .text-gray-900,
+        [data-theme="dark"] .text-gray-700 {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="dark"] .text-gray-300 {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="dark"] .hover\:text-gray-700:hover,
+        [data-theme="dark"] .hover\:text-gray-600:hover {
+            color: var(--primary) !important;
+        }
+        
+        [data-theme="dark"] .bg-blue-100 {
+            background: var(--bg-layout) !important;
+            color: var(--primary) !important;
+        }
+        
+        [data-theme="dark"] .text-blue-600 {
+            color: var(--primary) !important;
+        }
+        
+        .text-muted {
+            color: var(--text-subtle) !important;
+        }
+        
+        .header-btn {
+            background: var(--bg-layout) !important;
+        }
+        
+        .table-row {
+            border-color: var(--border) !important;
+        }
+        
+        .table-row p {
+            color: var(--text-secondary) !important;
+        }
+    </style>
+</head>
+<body class="text-sm">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar w-56 flex flex-col fixed h-full">
+            <div class="p-4 border-b" style="border-color: var(--border);">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                        <i class="fas fa-bolt text-white text-sm"></i>
+                    </div>
+                    <span class="font-semibold text-gray-900">WP Panel</span>
+                </div>
+            </div>
+            
+            <nav class="flex-1 p-2 overflow-y-auto">
+                <a href="#" onclick="showPage('dashboard', event)" id="nav-dashboard" class="active flex items-center">
+                    <i class="fas fa-th-large w-5 mr-3 text-sm"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" onclick="showPage('create', event)" id="nav-create" class="flex items-center">
+                    <i class="fas fa-rocket w-5 mr-3 text-sm"></i>
+                    <span>Create Site</span>
+                </a>
+                <a href="#" onclick="showPage('sites', event)" id="nav-sites" class="flex items-center">
+                    <i class="fas fa-globe w-5 mr-3 text-sm"></i>
+                    <span>Sites</span>
+                    <span class="ml-auto badge badge-primary">5</span>
+                </a>
+                <a href="#" onclick="showPage('domains', event)" id="nav-domains" class="flex items-center">
+                    <i class="fas fa-link w-5 mr-3 text-sm"></i>
+                    <span>Domains</span>
+                </a>
+                <a href="#" onclick="showPage('files', event)" id="nav-files" class="flex items-center">
+                    <i class="fas fa-folder w-5 mr-3 text-sm"></i>
+                    <span>Files</span>
+                </a>
+                <a href="#" onclick="showPage('databases', event)" id="nav-databases" class="flex items-center">
+                    <i class="fas fa-database w-5 mr-3 text-sm"></i>
+                    <span>Databases</span>
+                </a>
+                <a href="#" onclick="showPage('ssl', event)" id="nav-ssl" class="flex items-center">
+                    <i class="fas fa-lock w-5 mr-3 text-sm"></i>
+                    <span>SSL</span>
+                </a>
+                <a href="#" onclick="showPage('mail', event)" id="nav-mail" class="flex items-center">
+                    <i class="fas fa-envelope w-5 mr-3 text-sm"></i>
+                    <span>Mail Server</span>
+                </a>
+                <a href="#" onclick="showPage('dns', event)" id="nav-dns" class="flex items-center">
+                    <i class="fas fa-dns w-5 mr-3 text-sm"></i>
+                    <span>DNS Records</span>
+                </a>
+                <a href="#" onclick="showPage('scripts', event)" id="nav-scripts" class="flex items-center">
+                    <i class="fas fa-code w-5 mr-3 text-sm"></i>
+                    <span>Scripts</span>
+                </a>
+                <a href="#" onclick="showPage('php', event)" id="nav-php" class="flex items-center">
+                    <i class="fab fa-php w-5 mr-3 text-sm"></i>
+                    <span>PHP Settings</span>
+                </a>
+                <a href="#" onclick="showPage('users', event)" id="nav-users" class="flex items-center">
+                    <i class="fas fa-users w-5 mr-3 text-sm"></i>
+                    <span>Users</span>
+                </a>
+                <a href="#" onclick="showPage('security', event)" id="nav-security" class="flex items-center">
+                    <i class="fas fa-shield-alt w-5 mr-3 text-sm"></i>
+                    <span>Security</span>
+                </a>
+                <a href="#" onclick="showPage('services', event)" id="nav-services" class="flex items-center">
+                    <i class="fas fa-cogs w-5 mr-3 text-sm"></i>
+                    <span>Services</span>
+                </a>
+                
+                <div class="mt-4 pt-4" style="border-color: var(--border);">
+                    <p class="px-4 py-2 text-xs uppercase text-muted">Settings</p>
+                    <a href="#" class="flex items-center">
+                        <i class="fas fa-cog w-5 mr-3 text-sm"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="flex items-center">
+                        <i class="fas fa-headset w-5 mr-3 text-sm"></i>
+                        <span>Support</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="p-4 border-t" style="border-color: var(--border);">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-medium">A</div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Admin</p>
+                        <p class="text-xs text-muted">admin@wp.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main -->
+        <main class="flex-1 ml-56 flex flex-col">
+            <!-- Header -->
+            <header class="h-14 flex items-center justify-between px-6 border-b header-area">
+                <div class="flex items-center">
+                    <span class="text-sm text-gray-600">wppanel.com</span>
+                    <span class="mx-2 text-muted">/</span>
+                    <span class="text-sm font-medium text-gray-900">Dashboard</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleTheme()" class="text-gray-500 hover:text-gray-700 p-2 rounded-lg header-btn">
+                        <i class="fas fa-sun" id="theme-icon"></i>
+                    </button>
+                    <button class="text-gray-500 hover:text-gray-700"><i class="fas fa-search"></i></button>
+                    <button class="text-gray-500 hover:text-gray-700"><i class="fas fa-bell"></i></button>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <div class="flex-1 overflow-auto p-6" id="content-area">
+                
+                <!-- Dashboard -->
+                <div id="page-dashboard" class="page-fade">
+                    <!-- Welcome -->
+                    <div class="card p-5 mb-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h1 class="text-lg font-semibold text-gray-900">Welcome back, Admin</h1>
+                                <p class="text-sm text-muted">You have 5 active sites</p>
+                            </div>
+                            <button onclick="showPage('create', event)" class="btn-primary">
+                                <i class="fas fa-plus mr-2"></i>Create Site
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-4 gap-4 mb-6">
+                        <div class="stat-card">
+                            <p class="text-xs uppercase text-muted">Sites</p>
+                            <p class="text-2xl font-semibold text-gray-900 mt-1">5</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="text-xs uppercase text-muted">Domains</p>
+                            <p class="text-2xl font-semibold text-gray-900 mt-1">5</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="text-xs uppercase text-muted">SSL</p>
+                            <p class="text-2xl font-semibold text-gray-900 mt-1">3</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="text-xs uppercase text-muted">Databases</p>
+                            <p class="text-2xl font-semibold text-gray-900 mt-1">5</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="grid grid-cols-4 gap-4 mb-6">
+                        <button onclick="showPage('create', event)" class="card p-4 flex items-center justify-center space-x-2 hover:border-blue-300">
+                            <i class="fas fa-plus text-blue-500"></i>
+                            <span class="text-sm font-medium">Create Site</span>
+                        </button>
+                        <button class="card p-4 flex items-center justify-center space-x-2 hover:border-blue-300">
+                            <i class="fas fa-database text-blue-500"></i>
+                            <span class="text-sm font-medium">New Database</span>
+                        </button>
+                        <button class="card p-4 flex items-center justify-center space-x-2 hover:border-blue-300">
+                            <i class="fas fa-cloud-upload-alt text-blue-500"></i>
+                            <span class="text-sm font-medium">Backup</span>
+                        </button>
+                        <button class="card p-4 flex items-center justify-center space-x-2 hover:border-blue-300">
+                            <i class="fas fa-shield-alt text-blue-500"></i>
+                            <span class="text-sm font-medium">Add SSL</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Sites List -->
+                    <div class="card overflow-hidden">
+                        <div class="px-5 py-3 border-b flex items-center justify-between" style="border-color: #e3e8f0;">
+                            <h2 class="font-medium text-gray-900">Your Sites</h2>
+                            <button class="text-sm text-blue-500 hover:text-blue-600">View All</button>
+                        </div>
+                        <table class="w-full">
+                            <thead>
+                                <tr class="table-header">
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Domain</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Status</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Plan</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Created</th>
+                                    <th class="px-5 py-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <p class="font-medium text-gray-900">example.com</p>
+                                        <p class="text-xs text-muted">WordPress</p>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Running</span></td>
+                                    <td class="px-5 py-4 text-gray-600">Standard</td>
+                                    <td class="px-5 py-4 text-gray-600">Apr 15, 2026</td>
+                                    <td class="px-5 py-4">
+                                        <button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-t" style="border-color: #e3e8f0;">
+                                    <td class="px-5 py-4">
+                                        <p class="font-medium text-gray-900">blog.com</p>
+                                        <p class="text-xs" style="color: #5e6c84;">WordPress</p>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Running</span></td>
+                                    <td class="px-5 py-4 text-gray-600">Standard</td>
+                                    <td class="px-5 py-4 text-gray-600">Apr 14, 2026</td>
+                                    <td class="px-5 py-4">
+                                        <button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-t" style="border-color: #e3e8f0;">
+                                    <td class="px-5 py-4">
+                                        <p class="font-medium text-gray-900">store.com</p>
+                                        <p class="text-xs" style="color: #5e6c84;">WooCommerce</p>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Running</span></td>
+                                    <td class="px-5 py-4 text-gray-600">Business</td>
+                                    <td class="px-5 py-4 text-gray-600">Apr 13, 2026</td>
+                                    <td class="px-5 py-4">
+                                        <button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Sites Page -->
+                <div id="page-sites" class="hidden page-fade">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-semibold text-gray-900">Sites</h2>
+                            <p class="text-sm" style="color: #5e6c84;">Manage your WordPress installations</p>
+                        </div>
+                        <button onclick="showPage('create', event)" class="btn-primary">
+                            <i class="fas fa-plus mr-2"></i>Create Site
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <i class="fas fa-globe text-xl" style="color: #0073ea;"></i>
+                                <span class="status-dot"></span>
+                            </div>
+                            <h3 class="font-medium text-gray-900">example.com</h3>
+                            <p class="text-xs mt-1" style="color: #5e6c84;">WordPress</p>
+                            <div class="mt-3 pt-3 flex items-center justify-between" style="border-top: 1px solid #e3e8f0;">
+                                <span class="text-xs" style="color: #5e6c84;">PHP 8.2</span>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                        </div>
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <i class="fas fa-globe text-xl" style="color: #0073ea;"></i>
+                                <span class="status-dot"></span>
+                            </div>
+                            <h3 class="font-medium text-gray-900">blog.com</h3>
+                            <p class="text-xs mt-1" style="color: #5e6c84;">WordPress</p>
+                            <div class="mt-3 pt-3 flex items-center justify-between" style="border-top: 1px solid #e3e8f0;">
+                                <span class="text-xs" style="color: #5e6c84;">PHP 8.2</span>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                        </div>
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <i class="fas fa-shopping-cart text-xl" style="color: #0073ea;"></i>
+                                <span class="status-dot"></span>
+                            </div>
+                            <h3 class="font-medium text-gray-900">store.com</h3>
+                            <p class="text-xs mt-1" style="color: #5e6c84;">WooCommerce</p>
+                            <div class="mt-3 pt-3 flex items-center justify-between" style="border-top: 1px solid #e3e8f0;">
+                                <span class="text-xs" style="color: #5e6c84;">PHP 8.2</span>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Create Page -->
+                <div id="page-create" class="hidden page-fade">
+                    <div class="max-w-md mx-auto">
+                        <div class="card p-8 text-center">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-rocket text-3xl text-white"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-900 mb-2">One-Click WordPress</h2>
+                            <p class="text-gray-500 mb-6">Deploy a new WordPress site instantly</p>
+                            
+                            <div class="mb-4">
+                                <input type="text" id="quick-domain" placeholder="yourdomain.com" class="input text-center">
+                            </div>
+                            
+                            <button onclick="quickDeploy()" class="btn-primary w-full py-3">
+                                <i class="fas fa-bolt mr-2"></i>Deploy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other Pages Hidden -->
+                <div id="page-domains" class="hidden page-fade"><h2 class="text-lg font-semibold">Domains</h2></div>
+                <div id="page-files" class="hidden page-fade"><h2 class="text-lg font-semibold">Files</h2></div>
+                <div id="page-databases" class="hidden page-fade"><h2 class="text-lg font-semibold">Databases</h2></div>
+                <div id="page-ssl" class="hidden page-fade">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-semibold">SSL Certificates</h2>
+                            <p class="text-sm text-muted">Manage SSL certificates for panel, mail, and domains</p>
+                        </div>
+                        <button class="btn-primary"><i class="fas fa-plus mr-2"></i>Add SSL</button>
+                    </div>
+                    
+                    <!-- Panel SSL -->
+                    <div class="card p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                                    <i class="fas fa-shield-alt text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Panel SSL</h3>
+                                    <p class="text-xs text-muted">wppanel.com</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-sm">
+                            <div>
+                                <p class="text-muted">Issuer</p>
+                                <p class="font-medium">Let's Encrypt</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Valid Until</p>
+                                <p class="font-medium">Jul 15, 2026</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Auto Renew</p>
+                                <p class="font-medium text-green-600">Enabled</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 flex justify-end" style="border-color: var(--border);">
+                            <button class="text-blue-500 text-sm mr-4">Renew</button>
+                            <button class="text-blue-500 text-sm">View Certificate</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Mail Server SSL -->
+                    <div class="card p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                                    <i class="fas fa-envelope text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Mail Server SSL</h3>
+                                    <p class="text-xs text-muted">mail.wppanel.com</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-sm">
+                            <div>
+                                <p class="text-muted">Issuer</p>
+                                <p class="font-medium">Let's Encrypt</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Valid Until</p>
+                                <p class="font-medium">Aug 20, 2026</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Protocols</p>
+                                <p class="font-medium">IMAPS, SMTPS</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 flex justify-end" style="border-color: var(--border);">
+                            <button class="text-blue-500 text-sm mr-4">Configure</button>
+                            <button class="text-blue-500 text-sm">View Certificate</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Domain SSL Table -->
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-medium">Domain SSL Certificates</h3>
+                    </div>
+                    <div class="card overflow-hidden">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="table-header">
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Domain</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Type</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Issuer</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Expires</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Status</th>
+                                    <th class="px-5 py-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <p class="font-medium">example.com</p>
+                                        <p class="text-xs text-muted">www.example.com</p>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-primary">Wildcard</span></td>
+                                    <td class="px-5 py-4 text-muted">Cloudflare</td>
+                                    <td class="px-5 py-4 text-muted">Sep 10, 2026</td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Active</span></td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <p class="font-medium">blog.com</p>
+                                        <p class="text-xs text-muted">www.blog.com</p>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-primary">Single</span></td>
+                                    <td class="px-5 py-4 text-muted">Let's Encrypt</td>
+                                    <td class="px-5 py-4 text-muted">Jun 25, 2026</td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Active</span></td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <p class="font-medium">store.com</p>
+                                        <p class="text-xs text-muted">www.store.com</p>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-primary">Wildcard</span></td>
+                                    <td class="px-5 py-4 text-muted">Cloudflare</td>
+                                    <td class="px-5 py-4 text-muted">Oct 15, 2026</td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Active</span></td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <p class="font-medium">api.mysite.com</p>
+                                        <p class="text-xs text-muted">api.mysite.com</p>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-primary">Single</span></td>
+                                    <td class="px-5 py-4 text-muted">Let's Encrypt</td>
+                                    <td class="px-5 py-4 text-muted">May 30, 2026</td>
+                                    <td class="px-5 py-4"><span class="badge" style="background: #fef3c7; color: #92400e;">Expiring Soon</span></td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="page-mail" class="hidden page-fade">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-semibold">Mail Server</h2>
+                            <p class="text-sm text-muted">Configure SMTP and email settings</p>
+                        </div>
+                        <button class="btn-primary"><i class="fas fa-plus mr-2"></i>Add Mailbox</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <i class="fas fa-envelope text-xl text-blue-500"></i>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                            <h3 class="font-medium">contact@wppanel.com</h3>
+                            <p class="text-xs text-muted mt-1">50 MB storage</p>
+                            <div class="mt-3 pt-3 flex items-center justify-between" style="border-color: var(--border);">
+                                <span class="text-xs text-muted">IMAP/SMTP</span>
+                                <span class="badge badge-primary">Configured</span>
+                            </div>
+                        </div>
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <i class="fas fa-envelope text-xl text-blue-500"></i>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                            <h3 class="font-medium">admin@wppanel.com</h3>
+                            <p class="text-xs text-muted mt-1">100 MB storage</p>
+                            <div class="mt-3 pt-3 flex items-center justify-between" style="border-color: var(--border);">
+                                <span class="text-xs text-muted">IMAP/SMTP</span>
+                                <span class="badge badge-primary">Configured</span>
+                            </div>
+                        </div>
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <i class="fas fa-envelope text-xl text-blue-500"></i>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                            <h3 class="font-medium">support@wppanel.com</h3>
+                            <p class="text-xs text-muted mt-1">25 MB storage</p>
+                            <div class="mt-3 pt-3 flex items-center justify-between" style="border-color: var(--border);">
+                                <span class="text-xs text-muted">IMAP/SMTP</span>
+                                <span class="badge badge-primary">Configured</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-dns" class="hidden page-fade">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-semibold">DNS Records</h2>
+                            <p class="text-sm text-muted">Manage DNS zone records for mail and domains</p>
+                        </div>
+                        <button class="btn-primary"><i class="fas fa-plus mr-2"></i>Add Record</button>
+                    </div>
+                    
+                    <!-- Mail Security Records Header -->
+                    <div class="grid grid-cols-4 gap-4 mb-6">
+                        <div class="card p-4 text-center">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-envelope text-blue-600 text-xl"></i>
+                            </div>
+                            <h3 class="font-medium">SPF</h3>
+                            <p class="text-xs text-muted">Sender Policy Framework</p>
+                            <span class="badge badge-success mt-2">Configured</span>
+                        </div>
+                        <div class="card p-4 text-center">
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-key text-green-600 text-xl"></i>
+                            </div>
+                            <h3 class="font-medium">DKIM</h3>
+                            <p class="text-xs text-muted">DomainKeys Identified Mail</p>
+                            <span class="badge badge-success mt-2">Active</span>
+                        </div>
+                        <div class="card p-4 text-center">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-shield-alt text-purple-600 text-xl"></i>
+                            </div>
+                            <h3 class="font-medium">DMARC</h3>
+                            <p class="text-xs text-muted">Authentication Reporting</p>
+                            <span class="badge badge-success mt-2">Enabled</span>
+                        </div>
+                        <div class="card p-4 text-center">
+                            <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-server text-orange-600 text-xl"></i>
+                            </div>
+                            <h3 class="font-medium">MX</h3>
+                            <p class="text-xs text-muted">Mail Exchange</p>
+                            <span class="badge badge-success mt-2">Configured</span>
+                        </div>
+                    </div>
+                    
+                    <!-- DNS Records Table -->
+                    <div class="card overflow-hidden">
+                        <div class="px-5 py-3 border-b" style="border-color: var(--border);">
+                            <h3 class="font-medium">All DNS Records</h3>
+                        </div>
+                        <table class="w-full">
+                            <thead>
+                                <tr class="table-header">
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Type</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Name/Host</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Value/Content</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Priority</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">TTL</th>
+                                    <th class="px-5 py-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge badge-primary">MX</span></td>
+                                    <td class="px-5 py-4">@</td>
+                                    <td class="px-5 py-4 text-muted">mail.wppanel.com</td>
+                                    <td class="px-5 py-4 text-muted">10</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge badge-primary">MX</span></td>
+                                    <td class="px-5 py-4">@</td>
+                                    <td class="px-5 py-4 text-muted">backup.mail.wppanel.com</td>
+                                    <td class="px-5 py-4 text-muted">20</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge" style="background: #dbeafe; color: #1d4ed8;">TXT</span></td>
+                                    <td class="px-5 py-4">@</td>
+                                    <td class="px-5 py-4 text-muted">v=spf1 mx ip4:192.168.1.10 ~all</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge" style="background: #dbeafe; color: #1d4ed8;">TXT</span></td>
+                                    <td class="px-5 py-4">mail._domainkey</td>
+                                    <td class="px-5 py-4 text-muted">v=DKIM1; k=rsa; p=MIGfMA0GCSqGS...AQAB</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge" style="background: #dbeafe; color: #1d4ed8;">TXT</span></td>
+                                    <td class="px-5 py-4">_dmarc</td>
+                                    <td class="px-5 py-4 text-muted">v=DMARC1; p=quarantine; rua=mailto:dmarc@wppanel.com</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge badge-primary">A</span></td>
+                                    <td class="px-5 py-4">@</td>
+                                    <td class="px-5 py-4 text-muted">192.168.1.1</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge badge-primary">CNAME</span></td>
+                                    <td class="px-5 py-4">www</td>
+                                    <td class="px-5 py-4 text-muted">@</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge badge-primary">CNAME</span></td>
+                                    <td class="px-5 py-4">mail</td>
+                                    <td class="px-5 py-4 text-muted">@</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge badge-primary">CNAME</span></td>
+                                    <td class="px-5 py-4">smtp</td>
+                                    <td class="px-5 py-4 text-muted">mail</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4"><span class="badge badge-primary">CNAME</span></td>
+                                    <td class="px-5 py-4">imap</td>
+                                    <td class="px-5 py-4 text-muted">mail</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">3600</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- DKIM & DMARC Details -->
+                    <div class="grid grid-cols-2 gap-4 mt-6">
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-medium">DKIM Record</h3>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                            <div class="text-sm">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <p class="text-muted">Selector</p>
+                                        <p class="font-medium">mail</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-muted">Algorithm</p>
+                                        <p class="font-medium">RSA-SHA256</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-muted">Public Key</p>
+                                        <p class="font-medium text-muted">2048-bit</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-muted">Published</p>
+                                        <p class="font-medium">Jan 15, 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 flex justify-end" style="border-color: var(--border);">
+                                <button class="text-blue-500 text-sm">View Key</button>
+                            </div>
+                        </div>
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-medium">DMARC Policy</h3>
+                                <span class="badge badge-success">Enabled</span>
+                            </div>
+                            <div class="text-sm">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <p class="text-muted">Policy</p>
+                                        <p class="font-medium">quarantine</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-muted">Subdomain Policy</p>
+                                        <p class="font-medium text-muted">none</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-muted">Reporting URI</p>
+                                        <p class="font-medium">dmarc@wppanel.com</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-muted">Report Interval</p>
+                                        <p class="font-medium">Daily</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 flex justify-end" style="border-color: var(--border);">
+                                <button class="text-blue-500 text-sm">Configure</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-php" class="hidden page-fade">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-semibold">PHP Settings</h2>
+                            <p class="text-sm text-muted">Configure PHP versions and settings</p>
+                        </div>
+                        <button class="btn-primary"><i class="fas fa-plus mr-2"></i>Add PHP Version</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                                    <span class="font-bold text-purple-600">8.3</span>
+                                </div>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                            <h3 class="font-medium">PHP 8.3</h3>
+                            <p class="text-xs text-muted mt-1">Latest stable</p>
+                            <div class="mt-3 pt-3 flex items-center justify-between" style="border-color: var(--border);">
+                                <span class="text-xs text-muted">Default</span>
+                                <button class="text-blue-500 text-sm">Configure</button>
+                            </div>
+                        </div>
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                                    <span class="font-bold text-purple-600">8.2</span>
+                                </div>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                            <h3 class="font-medium">PHP 8.2</h3>
+                            <p class="text-xs text-muted mt-1">Stable</p>
+                            <div class="mt-3 pt-3 flex items-center justify-between" style="border-color: var(--border);">
+                                <span class="text-xs text-muted">Available</span>
+                                <button class="text-blue-500 text-sm">Configure</button>
+                            </div>
+                        </div>
+                        <div class="card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
+                                    <span class="font-bold text-gray-600">8.1</span>
+                                </div>
+                                <span class="badge badge-primary">Inactive</span>
+                            </div>
+                            <h3 class="font-medium">PHP 8.1</h3>
+                            <p class="text-xs text-muted mt-1">Legacy</p>
+                            <div class="mt-3 pt-3 flex items-center justify-between" style="border-color: var(--border);">
+                                <span class="text-xs text-muted">Disabled</span>
+                                <button class="text-blue-500 text-sm">Enable</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="font-medium mb-4">Global PHP Settings</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-muted mb-1">memory_limit</label>
+                                <input type="text" value="256M" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-muted mb-1">max_execution_time</label>
+                                <input type="text" value="300" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-muted mb-1">upload_max_filesize</label>
+                                <input type="text" value="64M" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-muted mb-1">post_max_size</label>
+                                <input type="text" value="128M" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-muted mb-1">max_input_vars</label>
+                                <input type="text" value="3000" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-muted mb-1">display_errors</label>
+                                <select class="input">
+                                    <option>Off</option>
+                                    <option>On</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 flex justify-end" style="border-color: var(--border);">
+                            <button class="btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scripts Page - Fixed Structure -->
+                <div id="page-scripts" class="hidden page-fade">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-semibold" style="color: var(--text-primary);">Scripts</h2>
+                            <p class="text-sm text-muted">One-click installs and custom automation</p>
+                        </div>
+                        <button class="btn-primary"><i class="fas fa-plus mr-2"></i>New Script</button>
+                    </div>
+                    
+                    <!-- CMS -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-medium text-muted mb-3 uppercase">CMS & Blog</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="card px-3 py-3 flex-col items-center hover:border-blue-400 w-24">
+                                <i class="fab fa-wordpress text-blue-500 text-lg mb-1"></i>
+                                <span class="text-xs">WordPress</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-blue-400 w-24">
+                                <i class="fab fa-drupal text-teal-500 text-lg mb-1"></i>
+                                <span class="text-xs">Drupal</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-blue-400 w-24">
+                                <i class="fab fa-joomla text-purple-500 text-lg mb-1"></i>
+                                <span class="text-xs">Joomla</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-blue-400 w-24">
+                                <i class="fab fa-ghost text-gray-500 text-lg mb-1"></i>
+                                <span class="text-xs">Ghost</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-blue-400 w-24">
+                                <i class="fab fa-moodle text-red-500 text-lg mb-1"></i>
+                                <span class="text-xs">Moodle</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-blue-400 w-24">
+                                <i class="fab fa-wikimedia text-blue-500 text-lg mb-1"></i>
+                                <span class="text-xs">Wiki</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- eCommerce -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-medium text-muted mb-3 uppercase">eCommerce</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="card px-3 py-3 flex-col items-center hover:border-purple-400 w-24">
+                                <i class="fab fa-woocommerce text-purple-500 text-lg mb-1"></i>
+                                <span class="text-xs">WooCommerce</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-orange-400 w-24">
+                                <i class="fas fa-shopping-cart text-orange-500 text-lg mb-1"></i>
+                                <span class="text-xs">PrestaShop</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-blue-400 w-24">
+                                <i class="fas fa-store text-blue-500 text-lg mb-1"></i>
+                                <span class="text-xs">Magento</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Runtime -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-medium text-muted mb-3 uppercase">Runtime & Frameworks</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="card px-3 py-3 flex-col items-center hover:border-green-400 w-24">
+                                <i class="fab fa-node-js text-green-500 text-lg mb-1"></i>
+                                <span class="text-xs">Node.js</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-cyan-400 w-24">
+                                <i class="fab fa-python text-cyan-500 text-lg mb-1"></i>
+                                <span class="text-xs">Python</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-red-400 w-24">
+                                <i class="fab fa-laravel text-red-500 text-lg mb-1"></i>
+                                <span class="text-xs">Laravel</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-cyan-400 w-24">
+                                <i class="fab fa-golang text-cyan-400 text-lg mb-1"></i>
+                                <span class="text-xs">Go</span>
+                            </button>
+                            <button class="card px-3 py-3 flex-col items-center hover:border-orange-400 w-24">
+                                <i class="fab fa-rust text-orange-500 text-lg mb-1"></i>
+                                <span class="text-xs">Rust</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="page-users" class="hidden page-fade">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-semibold">Users</h2>
+                            <p class="text-sm text-muted">Manage users and roles</p>
+                        </div>
+                        <button class="btn-primary"><i class="fas fa-plus mr-2"></i>Add User</button>
+                    </div>
+                    <div class="card overflow-hidden mb-6">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="table-header">
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">User</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Role</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Sites</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Status</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Last Login</th>
+                                    <th class="px-5 py-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-medium">A</div>
+                                            <div>
+                                                <p class="font-medium">Admin</p>
+                                                <p class="text-xs text-muted">admin@wp.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-primary">Super Admin</span></td>
+                                    <td class="px-5 py-4 text-muted">All</td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Active</span></td>
+                                    <td class="px-5 py-4 text-muted">Just now</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-medium">J</div>
+                                            <div>
+                                                <p class="font-medium">John Doe</p>
+                                                <p class="text-xs text-muted">john@wp.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge" style="background: #fef3c7; color: #92400e;">Admin</span></td>
+                                    <td class="px-5 py-4 text-muted">3</td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Active</span></td>
+                                    <td class="px-5 py-4 text-muted">2 hours ago</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-medium">S</div>
+                                            <div>
+                                                <p class="font-medium">Sarah Smith</p>
+                                                <p class="text-xs text-muted">sarah@wp.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge" style="background: #dbeafe; color: #1d4ed8;">Editor</span></td>
+                                    <td class="px-5 py-4 text-muted">2</td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Active</span></td>
+                                    <td class="px-5 py-4 text-muted">1 day ago</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 font-medium">M</div>
+                                            <div>
+                                                <p class="font-medium">Mike Wilson</p>
+                                                <p class="text-xs text-muted">mike@wp.com</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge" style="background: #f3f4f6; color: #4b5563;">Viewer</span></td>
+                                    <td class="px-5 py-4 text-muted">1</td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Active</span></td>
+                                    <td class="px-5 py-4 text-muted">5 days ago</td>
+                                    <td class="px-5 py-4"><button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="font-medium mb-4"> roles</h3>
+                        <div class="grid grid-cols-4 gap-4">
+                            <div class="p-4 rounded-lg" style="background: rgba(59, 130, 246, 0.1); border: 1px solid var(--border);">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-medium">Super Admin</span>
+                                    <span class="badge badge-primary">1</span>
+                                </div>
+                                <p class="text-xs text-muted">Full access to all features</p>
+                            </div>
+                            <div class="p-4 rounded-lg" style="background: #fef3c7; border: 1px solid #fcd34d;">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-medium" style="color: #92400e;">Admin</span>
+                                    <span class="badge" style="background: #fef3c7; color: #92400e;">1</span>
+                                </div>
+                                <p class="text-xs text-muted">Manage sites & users</p>
+                            </div>
+                            <div class="p-4 rounded-lg" style="background: #dbeafe; border: 1px solid #93c5fd;">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-medium" style="color: #1d4ed8;">Editor</span>
+                                    <span class="badge" style="background: #dbeafe; color: #1d4ed8;">1</span>
+                                </div>
+                                <p class="text-xs text-muted">Manage content</p>
+                            </div>
+                            <div class="p-4 rounded-lg" style="background: #f3f4f6; border: 1px solid #d1d5db;">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-medium" style="color: #4b5563;">Viewer</span>
+                                    <span class="badge" style="background: #f3f4f6; color: #4b5563;">1</span>
+                                </div>
+                                <p class="text-xs text-muted">View only access</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-security" class="hidden page-fade">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-semibold">Security Services</h2>
+                            <p class="text-sm text-muted">Firewall, malware scan, and security settings</p>
+                        </div>
+                        <button class="btn-primary"><i class="fas fa-shield-alt mr-2"></i>Enable Protection</button>
+                    </div>
+                    
+                    <!-- Firewall -->
+                    <div class="card p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
+                                    <i class="fas fa-fire text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Firewall</h3>
+                                    <p class="text-xs text-muted">Network firewall protection</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-4 text-sm">
+                            <div>
+                                <p class="text-muted">Status</p>
+                                <p class="font-medium text-green-600">Enabled</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Rules</p>
+                                <p class="font-medium">15 Active</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Blocked IPs</p>
+                                <p class="font-medium">127</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Last Block</p>
+                                <p class="font-medium">2 min ago</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 flex justify-end" style="border-color: var(--border);">
+                            <button class="text-blue-500 text-sm mr-4">View Logs</button>
+                            <button class="text-blue-500 text-sm">Configure Rules</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Malware Scan -->
+                    <div class="card p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
+                                    <i class="fas fa-bug text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Malware Scanner</h3>
+                                    <p class="text-xs text-muted">Daily malware detection</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-4 text-sm">
+                            <div>
+                                <p class="text-muted">Last Scan</p>
+                                <p class="font-medium">4 hours ago</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Files Scanned</p>
+                                <p class="font-medium">12,450</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Threats Found</p>
+                                <p class="font-medium text-green-600">0</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Schedule</p>
+                                <p class="font-medium">Daily 2:00 AM</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 flex justify-end" style="border-color: var(--border);">
+                            <button class="text-blue-500 text-sm mr-4">Scan Now</button>
+                            <button class="text-blue-500 text-sm">View Reports</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Brute Force Protection -->
+                    <div class="card p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                                    <i class="fas fa-user-lock text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Brute Force Protection</h3>
+                                    <p class="text-xs text-muted">Login attempt monitoring</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-4 text-sm">
+                            <div>
+                                <p class="text-muted">Max Attempts</p>
+                                <p class="font-medium">5</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Lockout Duration</p>
+                                <p class="font-medium">30 min</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Blocked Today</p>
+                                <p class="font-medium text-red-600">23</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Last Attack</p>
+                                <p class="font-medium">15 min ago</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 flex justify-end" style="border-color: var(--border);">
+                            <button class="text-blue-500 text-sm mr-4">View Blocked</button>
+                            <button class="text-blue-500 text-sm">Settings</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Two-Factor Authentication -->
+                    <div class="card p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                                    <i class="fas fa-mobile-alt text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Two-Factor Authentication (2FA)</h3>
+                                    <p class="text-xs text-muted">App-based authentication</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Enabled</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-sm">
+                            <div>
+                                <p class="text-muted">Method</p>
+                                <p class="font-medium">Google Authenticator</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Users with 2FA</p>
+                                <p class="font-medium">3 / 4</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Required Roles</p>
+                                <p class="font-medium">Super Admin, Admin</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 flex justify-end" style="border-color: var(--border);">
+                            <button class="text-blue-500 text-sm mr-4">Manage Users</button>
+                            <button class="text-blue-500 text-sm">Settings</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Fail2Ban -->
+                    <div class="card p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
+                                    <i class="fas fa-shield-virus text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Fail2Ban</h3>
+                                    <p class="text-xs text-muted">Intrusion prevention with IP blocking</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-4 text-sm">
+                            <div>
+                                <p class="text-muted">Banned IPs</p>
+                                <p class="font-medium text-red-600">127</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Active Jails</p>
+                                <p class="font-medium">5</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Failed Attempts</p>
+                                <p class="font-medium">1,245</p>
+                            </div>
+                            <div>
+                                <p class="text-muted">Ban Rate</p>
+                                <p class="font-medium">5 / 3 min</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Fail2Ban Jails -->
+                        <div class="mt-4 pt-4" style="border-color: var(--border);">
+                            <h4 class="font-medium mb-3">Active Jails</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 rounded-lg flex items-center justify-between" style="background: var(--bg-layout);">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                        <span class="text-sm">sshd</span>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
+                                </div>
+                                <div class="p-3 rounded-lg flex items-center justify-between" style="background: var(--bg-layout);">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                        <span class="text-sm">nginx-http-auth</span>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
+                                </div>
+                                <div class="p-3 rounded-lg flex items-center justify-between" style="background: var(--bg-layout);">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                        <span class="text-sm">wordpress</span>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
+                                </div>
+                                <div class="p-3 rounded-lg flex items-center justify-between" style="background: var(--bg-layout);">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                        <span class="text-sm">postfix</span>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
+                                </div>
+                                <div class="p-3 rounded-lg flex items-center justify-between" style="background: var(--bg-layout);">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                        <span class="text-sm">dovecot</span>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 flex justify-end" style="border-color: var(--border);">
+                            <button class="text-blue-500 text-sm mr-4">View Banned IPs</button>
+                            <button class="text-blue-500 text-sm mr-4">Configure Jails</button>
+                            <button class="text-blue-500 text-sm">Settings</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Log -->
+                    <div class="flex items-center justify-between mb-4 mt-6">
+                        <h3 class="font-medium">Recent Security Events</h3>
+                        <button class="text-blue-500 text-sm">View All</button>
+                    </div>
+                    <div class="card overflow-hidden">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="table-header">
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Event</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Source</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">IP Address</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Time</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">Failed login attempt</td>
+                                    <td class="px-5 py-4 text-muted">admin@wp.com</td>
+                                    <td class="px-5 py-4 text-muted">192.168.1.105</td>
+                                    <td class="px-5 py-4 text-muted">15 min ago</td>
+                                    <td class="px-5 py-4"><span class="badge" style="background: #fee2e2; color: #dc2626;">Blocked</span></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">Successful login</td>
+                                    <td class="px-5 py-4 text-muted">admin@wp.com</td>
+                                    <td class="px-5 py-4 text-muted">192.168.1.10</td>
+                                    <td class="px-5 py-4 text-muted">20 min ago</td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Allowed</span></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">Firewall rule triggered</td>
+                                    <td class="px-5 py-4 text-muted">Port Scan</td>
+                                    <td class="px-5 py-4 text-muted">45.33.32.156</td>
+                                    <td class="px-5 py-4 text-muted">2 hours ago</td>
+                                    <td class="px-5 py-4"><span class="badge" style="background: #fee2e2; color: #dc2626;">Blocked</span></td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">Malware scan completed</td>
+                                    <td class="px-5 py-4 text-muted">System</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">4 hours ago</td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Clean</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="page-services" class="hidden page-fade">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-semibold">Services</h2>
+                            <p class="text-sm text-muted">Manage system services - start, stop, restart</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Running Services -->
+                    <div class="card overflow-hidden mb-6">
+                        <div class="px-5 py-3 border-b flex items-center justify-between" style="border-color: var(--border);">
+                            <h3 class="font-medium">System Services</h3>
+                            <div class="flex items-center space-x-2">
+                                <input type="text" placeholder="Search services..." class="input text-sm" style="width: 200px;">
+                            </div>
+                        </div>
+                        <table class="w-full">
+                            <thead>
+                                <tr class="table-header">
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Service</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Status</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">PID</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Memory</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">CPU</th>
+                                    <th class="px-5 py-3 text-left text-xs uppercase font-medium text-muted">Uptime</th>
+                                    <th class="px-5 py-3 text-right text-xs uppercase font-medium text-muted">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
+                                                <i class="fas fa-server text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">nginx</p>
+                                                <p class="text-xs text-muted">Web Server</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Running</span></td>
+                                    <td class="px-5 py-4 text-muted">1245</td>
+                                    <td class="px-5 py-4 text-muted">45.2 MB</td>
+                                    <td class="px-5 py-4 text-muted">2.1%</td>
+                                    <td class="px-5 py-4 text-muted">15 days</td>
+                                    <td class="px-5 py-4 text-right">
+                                        <button class="text-gray-500 hover:text-gray-700 mr-2" title="Restart"><i class="fas fa-sync"></i></button>
+                                        <button class="text-red-500 hover:text-red-700" title="Stop"><i class="fas fa-stop"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
+                                                <i class="fas fa-database text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">mysql</p>
+                                                <p class="text-xs text-muted">MySQL Database</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Running</span></td>
+                                    <td class="px-5 py-4 text-muted">1876</td>
+                                    <td class="px-5 py-4 text-muted">312.5 MB</td>
+                                    <td class="px-5 py-4 text-muted">5.8%</td>
+                                    <td class="px-5 py-4 text-muted">22 days</td>
+                                    <td class="px-5 py-4 text-right">
+                                        <button class="text-gray-500 hover:text-gray-700 mr-2" title="Restart"><i class="fas fa-sync"></i></button>
+                                        <button class="text-red-500 hover:text-red-700" title="Stop"><i class="fas fa-stop"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
+                                                <i class="fas fa-envelope text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">postfix</p>
+                                                <p class="text-xs text-muted">Mail Transfer Agent</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Running</span></td>
+                                    <td class="px-5 py-4 text-muted">2103</td>
+                                    <td class="px-5 py-4 text-muted">28.1 MB</td>
+                                    <td class="px-5 py-4 text-muted">0.8%</td>
+                                    <td class="px-5 py-4 text-muted">18 days</td>
+                                    <td class="px-5 py-4 text-right">
+                                        <button class="text-gray-500 hover:text-gray-700 mr-2" title="Restart"><i class="fas fa-sync"></i></button>
+                                        <button class="text-red-500 hover:text-red-700" title="Stop"><i class="fas fa-stop"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
+                                                <i class="fas fa-lock text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">dovecot</p>
+                                                <p class="text-xs text-muted">IMAP/POP3 Server</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Running</span></td>
+                                    <td class="px-5 py-4 text-muted">2234</td>
+                                    <td class="px-5 py-4 text-muted">18.2 MB</td>
+                                    <td class="px-5 py-4 text-muted">0.4%</td>
+                                    <td class="px-5 py-4 text-muted">18 days</td>
+                                    <td class="px-5 py-4 text-right">
+                                        <button class="text-gray-500 hover:text-gray-700 mr-2" title="Restart"><i class="fas fa-sync"></i></button>
+                                        <button class="text-red-500 hover:text-red-700" title="Stop"><i class="fas fa-stop"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
+                                                <i class="fas fa-code text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">php-fpm</p>
+                                                <p class="text-xs text-muted">PHP FastCGI Process</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Running</span></td>
+                                    <td class="px-5 py-4 text-muted">3456</td>
+                                    <td class="px-5 py-4 text-muted">156.8 MB</td>
+                                    <td class="px-5 py-4 text-muted">3.2%</td>
+                                    <td class="px-5 py-4 text-muted">10 days</td>
+                                    <td class="px-5 py-4 text-right">
+                                        <button class="text-gray-500 hover:text-gray-700 mr-2" title="Restart"><i class="fas fa-sync"></i></button>
+                                        <button class="text-red-500 hover:text-red-700" title="Stop"><i class="fas fa-stop"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
+                                                <i class="fas fa-fire text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">CSF</p>
+                                                <p class="text-xs text-muted">ConfigServer Firewall</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge badge-success">Running</span></td>
+                                    <td class="px-5 py-4 text-muted">1102</td>
+                                    <td class="px-5 py-4 text-muted">8.5 MB</td>
+                                    <td class="px-5 py-4 text-muted">0.2%</td>
+                                    <td class="px-5 py-4 text-muted">25 days</td>
+                                    <td class="px-5 py-4 text-right">
+                                        <button class="text-gray-500 hover:text-gray-700 mr-2" title="Restart"><i class="fas fa-sync"></i></button>
+                                        <button class="text-red-500 hover:text-red-700" title="Stop"><i class="fas fa-stop"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-t table-row">
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center">
+                                                <i class="fas fa-clock text-red-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">crond</p>
+                                                <p class="text-xs text-muted">Cron Daemon</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-4"><span class="badge" style="background: #fef3c7; color: #92400e;">Stopped</span></td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-muted">-</td>
+                                    <td class="px-5 py-4 text-right">
+                                        <button class="text-green-500 hover:text-green-700 mr-2" title="Start"><i class="fas fa-play"></i></button>
+                                        <button class="text-gray-500 hover:text-gray-700" title="Restart"><i class="fas fa-sync"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="grid grid-cols-4 gap-4">
+                        <button class="card p-4 flex items-center justify-center space-x-2 hover:border-green-500">
+                            <i class="fas fa-play text-green-500"></i>
+                            <span class="text-sm font-medium">Start All</span>
+                        </button>
+                        <button class="card p-4 flex items-center justify-center space-x-2 hover:border-yellow-500">
+                            <i class="fas fa-sync text-yellow-500"></i>
+                            <span class="text-sm font-medium">Restart All</span>
+                        </button>
+                        <button class="card p-4 flex items-center justify-center space-x-2 hover:border-red-500">
+                            <i class="fas fa-stop text-red-500"></i>
+                            <span class="text-sm font-medium">Stop All</span>
+                        </button>
+                        <button class="card p-4 flex items-center justify-center space-x-2 hover:border-blue-500">
+                            <i class="fas fa-history text-blue-500"></i>
+                            <span class="text-sm font-medium">View Logs</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showPage(page, event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            const pages = ['dashboard', 'sites', 'domains', 'files', 'databases', 'ssl', 'mail', 'dns', 'scripts', 'php', 'users', 'security', 'services', 'create'];
+            pages.forEach(p => {
+                const el = document.getElementById('page-' + p);
+                if (el) el.classList.add('hidden');
+            });
+            
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.remove('hidden');
+            
+            document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+            const nav = document.getElementById('nav-' + page);
+            if (nav) nav.classList.add('active');
+            return false;
+        }
+        
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        
+        // Load saved theme or default to dark
+        let savedTheme = localStorage.getItem('theme');
+        if (!savedTheme) savedTheme = 'dark';
+        
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const icon = document.getElementById('theme-icon');
+        if (savedTheme === 'dark') {
+            icon.className = 'fas fa-sun';
+        } else {
+            icon.className = 'fas fa-moon';
+        }
+        
+        // Create Site Function - shows modal directly (simulation mode)
+        function quickDeploy() {
+            const domain = document.getElementById('quick-domain')?.value;
+            
+            if (!domain) {
+                alert('Please enter a domain');
+                return;
+            }
+            
+            // Show install modal directly (demo mode - no backend needed)
+            showInstallModal(domain);
+        }
+        
+        // High-Class Installation Modal
+        function showInstallModal(domain) {
+            const modal = document.createElement('div');
+            modal.id = 'install-modal';
+            modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;display:flex;justify-content:center;align-items:center;backdrop-filter:blur(15px);';
+            
+            modal.innerHTML = `
+                <style>
+                    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+                    @keyframes shimmer { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+                    @keyframes blink { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
+                    @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+                    @keyframes rocketMove { 0% { transform:translateX(0) rotate(0deg); } 25% { transform:translateX(5px) rotate(2deg); } 50% { transform:translateX(0) rotate(0deg); } 75% { transform:translateX(-5px) rotate(-2deg); } 100% { transform:translateX(0) rotate(0deg); } }
+                    @keyframes glow { 0%,100% { box-shadow:0 0 10px rgba(99,102,241,0.5); } 50% { box-shadow:0 0 25px rgba(99,102,241,0.8); } }
+                    @keyframes scanline { 0% { transform:translateY(-100%); } 100% { transform:translateY(100%); } }
+                    .terminal-line { animation: fadeInUp 0.3s ease-out; }
+                    .terminal-cursor { animation: blink 0.8s infinite; display:inline-block; }
+                    .step-active { background:rgba(99,102,241,0.2) !important; border-color:#6366f1 !important; transform:scale(1.02); }
+                    .step-active .step-icon { transform:scale(1.2); }
+                    .step-done { background:rgba(34,197,94,0.15) !important; border-color:#22c55e !important; }
+                    .step-done .step-text { color:#22c55e !important; }
+                    .progress-glow { animation: glow 1.5s ease-in-out infinite; }
+                    .rocket-anim { animation: rocketMove 2s ease-in-out infinite; }
+                </style>
+                <div style="background:linear-gradient(145deg,#0a0a12,#12121f);border:1px solid rgba(99,102,241,0.4);border-radius:24px;width:800px;max-width:95%;box-shadow:0 50px 150px rgba(0,0,0,0.9),inset 0 1px 0 rgba(255,255,255,0.05);overflow:hidden;animation:fadeInUp 0.5s ease-out;">
+                    <!-- Scanline effect -->
+                    <div style="position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(99,102,241,0.8),transparent);animation:scanline 2s linear infinite;z-index:1;pointer-events:none;"></div>
+                    
+                    <!-- Top Bar -->
+                    <div style="height:4px;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899,#6366f1);background-size:200% 100%;animation:shimmer 1.5s linear infinite;"></div>
+                    
+                    <!-- Header -->
+                    <div style="padding:24px 28px;background:linear-gradient(180deg,rgba(99,102,241,0.1),transparent);border-bottom:1px solid rgba(99,102,241,0.2);">
+                        <div style="display:flex;align-items:center;gap:18px;">
+                            <div class="rocket-anim" style="width:56px;height:56px;background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 30px rgba(99,102,241,0.5);">🚀</div>
+                            <div style="flex:1;">
+                                <div style="display:flex;align-items:center;gap:12px;">
+                                    <h2 style="color:#fff;margin:0;font-size:22px;font-weight:700;background:linear-gradient(135deg,#fff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">WordPress Deployment</h2>
+                                    <span style="padding:4px 10px;background:rgba(99,102,241,0.2);border:1px solid rgba(99,102,241,0.3);border-radius:20px;color:#a78bfa;font-size:10px;font-weight:600;">PRO</span>
+                                </div>
+                                <p style="color:#94a3b8;margin:6px 0 0;font-size:13px;">Installing <span style="color:#a855f7;font-weight:600;">${domain}</span> to production</p>
+                            </div>
+                            <div style="text-align:right;">
+                                <div id="install-pct" style="font-size:42px;font-weight:800;background:linear-gradient(135deg,#6366f1,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;">0%</div>
+                                <div style="color:#64748b;font-size:10px;text-transform:uppercase;letter-spacing:1px;">Progress</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div style="margin:20px 28px;">
+                        <div style="height:8px;background:#1e293b;border-radius:4px;overflow:hidden;position:relative;">
+                            <div id="install-bar" class="progress-glow" style="height:100%;width:0%;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);background-size:200% 100%;animation:shimmer 1s linear infinite;border-radius:4px;transition:width 0.5s ease;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Steps Pipeline -->
+                    <div style="margin:0 28px 20px;display:flex;gap:10px;overflow-x:auto;padding-bottom:5px;">
+                        ${['🚀 Init','🏗️ Nginx','🗄️ Database','📁 Files','⚙️ Config','📝 WP Core','🎨 Theme','🔌 Plugins','🌐 SSL','✅ Done'].map((s,i) => `<div id="step-${i}" class="step" style="flex:1;min-width:75px;padding:12px 8px;background:rgba(30,41,59,0.5);border:1px solid rgba(100,116,139,0.2);border-radius:12px;text-align:center;transition:all 0.3s;">
+                            <div class="step-icon" style="font-size:18px;margin-bottom:4px;transition:transform 0.3s;">${s.split(' ')[0]}</div>
+                            <div class="step-text" style="color:#64748b;font-size:9px;font-weight:600;text-transform:uppercase;">${s.split(' ')[1]}</div>
+                        </div>`).join('')}
+                    </div>
+                    
+                    <!-- Terminal -->
+                    <div style="margin:0 28px 20px;">
+                        <div style="background:#06060c;border:1px solid rgba(99,102,241,0.2);border-radius:12px;overflow:hidden;">
+                            <div style="background:linear-gradient(180deg,#1e1e2e,#16161f);padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(99,102,241,0.1);">
+                                <span style="width:12px;height:12px;background:#ef4444;border-radius:50%;box-shadow:0 0 10px #ef4444;"></span>
+                                <span style="width:12px;height:12px;background:#f59e0b;border-radius:50%;box-shadow:0 0 10px #f59e0b;"></span>
+                                <span style="width:12px;height:12px;background:#22c55e;border-radius:50%;box-shadow:0 0 10px #22c55e;"></span>
+                                <span style="color:#64748b;font-size:12px;margin-left:12px;font-family:monospace;">wp-install ~ ${domain}</span>
+                            </div>
+                            <div id="install-terminal" style="padding:16px;height:180px;overflow-y:auto;font-family:'JetBrains Mono','Fira Code',monospace;font-size:12px;line-height:1.7;color:#94a3b8;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Status -->
+                    <div style="margin:0 28px 24px;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.15);border-radius:12px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <div style="width:10px;height:10px;background:#22c55e;border-radius:50%;animation:pulse 1s infinite;box-shadow:0 0 12px #22c55e;"></div>
+                            <span id="install-status" style="color:#e2e8f0;font-size:14px;font-weight:500;">🚀 Initializing deployment...</span>
+                        </div>
+                        <div style="color:#64748b;font-size:13px;">
+                            ⏱️ <span id="install-timer" style="color:#a855f7;font-weight:600;">0.0s</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="padding:16px 28px;background:linear-gradient(180deg,transparent,rgba(99,102,241,0.05));border-top:1px solid rgba(99,102,241,0.1);display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                            <span style="color:#475569;font-size:12px;">⚡ WP Panel Pro</span>
+                            <span style="color:#64748b;font-size:11px;margin-left:12px;">v1.0</span>
+                        </div>
+                        <button id="install-close" onclick="closeInstallModal()" style="display:none;padding:12px 28px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(34,197,94,0.4);transition:all 0.3s;">🎉 Visit Site</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Run installation simulation
+            runWPInstall(domain);
+        }
+        
+        function runWPInstall(domain) {
+            const steps = [
+                {pct: 5, step: 0, status: '🚀 Starting deployment...', log: ['Initializing WordPress installer v6.6.2...', 'Checking system requirements...', '✓ System check passed', '✓ All dependencies satisfied']},
+                {pct: 15, step: 1, status: '🏗️ Configuring Nginx...', log: ['Creating nginx virtual host...', 'server {', '  listen 80;', '  server_name ' + domain + ';', '  root /var/www/' + domain + ';', '}', '✓ Nginx configuration created']},
+                {pct: 25, step: 2, status: '🗄️ Setting up MySQL...', log: ['Creating database: wp_' + domain.split('.').join(''), 'Database created successfully!', 'Creating user privileges...', '✓ MySQL setup complete']},
+                {pct: 35, step: 3, status: '📁 Creating directories...', log: ['Creating document root...', 'mkdir -p /var/www/' + domain, 'Downloading WordPress 6.6.2...', 'Progress: ████████░░ 80%', '✓ Files extracted']},
+                {pct: 50, step: 4, status: '⚙️ Configuring wp-config...', log: ['Generating wp-config.php...', 'Setting database credentials...', 'Configuring security keys...', '✓ Configuration complete']},
+                {pct: 65, step: 5, status: '📝 Installing WordPress...', log: ['Running WordPress installation...', 'Creating database tables...', 'Installing default theme...', 'Setting up admin user...', '✓ WordPress installed']},
+                {pct: 80, step: 6, status: '🎨 Setting up theme...', log: ['Installing Twenty Twenty-Four...', 'Configuring default widgets...', 'Setting up menu...', '✓ Theme activated']},
+                {pct: 90, step: 7, status: '🔌 Installing plugins...', log: ['Installing Akismet...', 'Installing WooCommerce...', 'Configuring SEO plugin...', '✓ All plugins installed']},
+                {pct: 95, step: 8, status: '🔒 Generating SSL...', log: ['Requesting SSL certificate...', 'Let\'s Encrypt validation...', 'Installing certificate...', '✓ HTTPS enabled']},
+                {pct: 100, step: 9, status: '✅ Deployment Complete!', log: ['🚀🚀🚀 ALL SYSTEMS GO 🚀🚀🚀', 'Your site is ready!', 'URL: https://' + domain, 'Admin: https://' + domain + '/wp-admin']}
+            ];
+            
+            let i = 0;
+            const startTime = Date.now();
+            
+            // Timer
+            const timer = setInterval(() => {
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+                document.getElementById('install-timer').textContent = elapsed + 's';
+            }, 100);
+            
+            function nextStep() {
+                if (i >= steps.length) {
+                    clearInterval(timer);
+                    document.getElementById('install-close').style.display = 'inline-block';
+                    return;
+                }
+                
+                const step = steps[i];
+                const pct = step.pct;
+                const stepIdx = step.step;
+                
+                // Update progress
+                document.getElementById('install-pct').textContent = pct + '%';
+                document.getElementById('install-bar').style.width = pct + '%';
+                document.getElementById('install-status').textContent = step.status;
+                
+                // Update terminal
+                const term = document.getElementById('install-terminal');
+                const time = new Date().toLocaleTimeString('en-US', {hour12:false});
+                step.log.forEach((line, idx) => {
+                    const color = line.includes('✓') ? '#22c55e' : (line.includes('server') || line.includes('{') || line.includes('}')) ? '#a855f7' : '#94a3b8';
+                    const prefix = line.includes('✓') ? '✓' : (line.includes(':') ? '›' : '→');
+                    term.innerHTML += `<div class="terminal-line" style="color:${color};margin:2px 0;"><span style="color:#475569;margin-right:8px;">${time}</span>${prefix} ${line}</div>`;
+                });
+                term.scrollTop = term.scrollHeight;
+                
+                // Update step styling
+                for (let j = 0; j <= stepIdx; j++) {
+                    const stepEl = document.getElementById('step-' + j);
+                    if (stepEl) {
+                        stepEl.classList.remove('step-active');
+                        stepEl.classList.add('step-done');
+                    }
+                }
+                const currentStep = document.getElementById('step-' + stepIdx);
+                if (currentStep) currentStep.classList.add('step-active');
+                
+                i++;
+                setTimeout(nextStep, 1200 + Math.random() * 500);
+            }
+            nextStep();
+        }
+        
+        function closeInstallModal() {
+            const m = document.getElementById('install-modal');
+            if (m) m.remove();
+            showPage('sites');
+        }
+    </script>
+</body>
+</html>

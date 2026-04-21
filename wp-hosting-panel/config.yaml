@@ -1,0 +1,70 @@
+# WordPress Hosting Panel Configuration
+# Production-ready configuration
+
+app:
+  name: "WP Hosting Panel"
+  version: "1.0.0"
+  debug: false
+  host: "0.0.0.0"
+  port: 8000
+  secret_key: "${SECRET_KEY}"
+  jwt_secret: "${JWT_SECRET}"
+  algorithm: "HS256"
+  access_token_expire_minutes: 30
+
+database:
+  # SQLite for development, MySQL for production
+  type: "sqlite"
+  url: "sqlite:///./wp_panel.db"
+  # MySQL configuration (uncomment for production)
+  # type: "mysql"
+  # host: "${DB_HOST}"
+  # port: 3306
+  # name: "wp_panel"
+  # user: "${DB_USER}"
+  # password: "${DB_PASSWORD}"
+
+server:
+  # Web root for WordPress installations
+  web_root: "/var/www"
+  # Nginx configuration directory
+  nginx_config_dir: "/etc/nginx/sites-available"
+  nginx_enabled_dir: "/etc/nginx/sites-enabled"
+  # PHP-FPM socket path
+  php_socket: "/run/php/php-fpm.sock"
+  # PHP version
+  php_version: "8.2"
+  # Backup directory
+  backup_dir: "/backups"
+  # Log directory
+  log_dir: "/var/log/wp-panel"
+
+wordpress:
+  # WordPress download URL
+  download_url: "https://wordpress.org/latest.tar.gz"
+  # wp-cli installation path
+  wp_cli_path: "/usr/local/bin/wp"
+
+ssl:
+  # Let's Encrypt email
+  email: "${SSL_EMAIL}"
+  # SSL renewal days before expiry
+  renewal_days: 30
+
+security:
+  # Rate limiting
+  rate_limit_per_minute: 60
+  # CORS origins
+  cors_origins:
+    - "http://localhost:8000"
+    - "http://127.0.0.1:8000"
+  # Allowed file extensions for upload
+  allowed_extensions:
+    - "jpg"
+    - "jpeg"
+    - "png"
+    - "gif"
+    - "pdf"
+    - "zip"
+    - "tar"
+    - "gz"
